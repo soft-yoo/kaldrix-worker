@@ -6,7 +6,7 @@ Windows · macOS · Linux　|　x64 · ARM64
 
 ## Polski
 
-Połącz własnego agenta w Kaldrix z komputerem. Wybierz kosztorys i zapytaj
+Połącz własnego agenta w Kaldrix z komputerem. Dołącz kosztorys do rozmowy i zapytaj
 „Które pozycje nie mają podanej ilości?”. Odpowiedź zobaczysz w prywatnej rozmowie
 w Kaldrix. Agent może zaproponować poprawki. Decyzja o zmianach należy do Ciebie.
 
@@ -18,7 +18,7 @@ w Kaldrix. Agent może zaproponować poprawki. Decyzja o zmianach należy do Cie
 
 ## English
 
-Connect your personal Kaldrix agent to your computer. Choose an estimate and ask
+Connect your personal Kaldrix agent to your computer. Attach an estimate and ask
 “Which items are missing quantities?” You get a private reply in Kaldrix.
 The agent can suggest improvements. You decide what to change.
 

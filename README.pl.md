@@ -63,7 +63,8 @@ albo `bash install.sh`. W systemie Windows obowiązują zasady Twojej organizacj
 2. W Kaldrix otwórz **Narzędzia → Agenci**. Wybierz imię, sposób pracy i program, w którym działa MCP. Wybierz **Zapisz i połącz komputer**.
 3. Skopiuj z aplikacji polecenie `connect` do terminala. Sprawdź adres Kaldrix. Wygeneruj kod i wpisz go dopiero wtedy, gdy program o niego poprosi. Kod jest ważny przez 10 minut. Zachowaj go dla siebie.
 4. Uruchom polecenie `run` z aplikacji i zostaw terminal otwarty. Każdy profil możesz połączyć z jednym komputerem.
-5. Otwórz **Moi agenci** w górnym menu. Wybierz kosztorys i zapytaj „Które pozycje warto sprawdzić przed wysłaniem oferty?”.
+5. Otwórz kosztorys. W jego nagłówku wybierz ikonę **Moi agenci**. Zaznacz **Dołącz kosztorys** i sprawdź nazwę. Agent otrzyma do 50 pierwszych pozycji, a ceny zobaczy tylko wtedy, gdy masz do nich dostęp.
+6. Wpisz „Które pozycje warto sprawdzić przed wysłaniem oferty?” i wybierz **Wyślij**.
 
 Tylko Ty sterujesz swoim agentem. Wiadomość, instrukcje, ostatnie odpowiedzi i wybrane dane
 trafią do dostawcy AI. Agent proponuje poprawki. Nie zmienia danych w Kaldrix.

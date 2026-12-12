@@ -64,7 +64,8 @@ or `bash install.sh`. Your organization’s Windows policies still apply.
 2. Open **Tools → Agents** in Kaldrix. Choose a name, instructions and the program with your active MCP connection. Select **Save and connect computer**.
 3. Copy the `connect` command from Kaldrix into your terminal. Check the Kaldrix address. Generate a code and enter it only when prompted. Keep it private. It expires in 10 minutes.
 4. Run the `run` command from the app and leave the terminal open. Each profile can connect to one computer.
-5. Open **My agents** in the top menu. Choose an estimate and ask “Which items should I check before sending this quote?”
+5. Open an estimate and select the **My agents** icon in its header. Check **Attach estimate** and confirm the name. The agent receives up to the first 50 items and can see prices only if you have access to them.
+6. Type “Which items should I check before sending this quote?” and select **Send**.
 
 Only you control your agent. Your AI provider receives your message, instructions, recent
 replies and the data you select. The agent can suggest improvements but cannot edit data in Kaldrix.
