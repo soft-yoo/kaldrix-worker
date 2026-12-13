@@ -1,29 +1,27 @@
-# Kaldrix Worker
+# Kaldrix Agent Worker · Beta 0.1.1
 
-**[Polski · Instrukcja krok po kroku](README.pl.md)**　·　**[English · Setup guide](README.en.md)**　·　[Releases](https://github.com/soft-yoo/kaldrix-worker/releases)
+**[Polski · Instrukcja krok po kroku](README.pl.md)** · **[English · Setup guide](README.en.md)** · [Releases](https://github.com/soft-yoo/kaldrix-worker/releases)
 
-Windows · macOS · Linux　|　x64 · ARM64
+Windows · macOS · Linux | x64 · ARM64
 
 ## Polski
 
-Połącz własnego agenta w Kaldrix z komputerem. Dołącz kosztorys do rozmowy i zapytaj
-„Które pozycje nie mają podanej ilości?”. Odpowiedź zobaczysz w prywatnej rozmowie
-w Kaldrix. Agent może zaproponować poprawki. Decyzja o zmianach należy do Ciebie.
+Zapytaj własnego agenta „Które pozycje kosztorysu nie mają podanej ilości?”.
+Odpowiedź zobaczysz w prywatnej rozmowie w Kaldrix. Agent może zaproponować poprawki.
+Nie zmienia danych w Kaldrix.
 
-1. Zainstaluj **Codex CLI lub Claude Code**. Zaloguj się i włącz w tym programie **MCP Kaldrix** dla swojej firmy.
-2. Otwórz [instrukcję instalacji](README.pl.md). Instalator sam wybiera plik dla Twojego systemu. Do instalacji workera nie potrzebujesz npm, Node.js ani Bun.
-3. W Kaldrix otwórz **Narzędzia → Agenci**, wybierz profil i połącz komputer jednorazowym kodem.
-
-> **Wersja testowa.** Jeśli w [wydaniach](https://github.com/soft-yoo/kaldrix-worker/releases) nie ma jeszcze instalatora, poczekaj na pierwsze podpisane wydanie.
+1. [Zainstaluj Kaldrix Agent Worker](README.pl.md). Jeśli masz wersję 0.1.0, ponownie uruchom polecenie instalacji.
+2. Przygotuj [Codex CLI lub Claude Code w terminalu](README.pl.md#mcp). Samo logowanie do aplikacji na pulpicie nie wystarczy.
+3. W **Narzędzia → Agenci** utwórz profil i uruchom polecenie `connect` z aplikacji. Zatwierdź dostęp MCP do tej samej firmy na swoim koncie Kaldrix.
+4. Wygeneruj kod, gdy poprosi o niego terminal. Wpisz go tylko tam. Uruchom polecenie `run` i zostaw terminal otwarty.
 
 ## English
 
-Connect your personal Kaldrix agent to your computer. Attach an estimate and ask
-“Which items are missing quantities?” You get a private reply in Kaldrix.
-The agent can suggest improvements. You decide what to change.
+Ask your agent “Which items in this estimate are missing quantities?”
+The answer appears in your private Kaldrix chat. The agent can suggest improvements.
+It cannot change data in Kaldrix.
 
-1. Install **Codex CLI or Claude Code**. Sign in and enable **Kaldrix MCP** for your company in that program.
-2. Open the [installation guide](README.en.md). The installer selects the file for your system. You can install the worker without npm, Node.js or Bun.
-3. In Kaldrix, open **Tools → Agents**, choose a profile and pair your computer with a one-time code.
-
-> **Preview.** If [Releases](https://github.com/soft-yoo/kaldrix-worker/releases) has no installer yet, wait for the first signed release.
+1. [Install Kaldrix Agent Worker](README.en.md). If you have version 0.1.0, run the installation command again.
+2. Set up [Codex CLI or Claude Code in your terminal](README.en.md#mcp). Signing in to the desktop app alone isn’t enough.
+3. In **Tools → Agents**, create a profile and run the `connect` command from the app. Approve MCP access for the same company on your Kaldrix account.
+4. Generate a code when the terminal asks for it. Enter it only there. Run the `run` command and leave the terminal open.

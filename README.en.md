@@ -1,78 +1,121 @@
-# Kaldrix Worker · Setup guide
+# Kaldrix Agent Worker · Beta 0.1.1
 
 [Home](https://github.com/soft-yoo/kaldrix-worker) · [Polski](https://github.com/soft-yoo/kaldrix-worker/blob/main/README.pl.md) · **English** · [Releases](https://github.com/soft-yoo/kaldrix-worker/releases)
 
-Kaldrix Agent Worker receives your questions on this computer. Your chosen AI program
-prepares replies, which appear in your private conversation in Kaldrix.
+Connect your computer to your private agent in Kaldrix. Check that you can open **Tools → Agents**
+and that your company has enabled connections in **Settings → Company → MCP server**.
 
-## 1. Before you install
+## 1. Install Kaldrix Agent Worker
 
-- Check that you can open **Tools → Agents** in Kaldrix and have permission to use MCP for your company.
-- Install **one** terminal application. Choose [Codex CLI](https://developers.openai.com/codex/cli/) or [Claude Code](https://code.claude.com/docs/en/setup). Run `codex` or `claude` respectively and sign in.
-- **Enable Kaldrix MCP in that same application** and approve access to the correct company in your browser. The [Kaldrix plugin](https://github.com/soft-yoo/kaldrix-mcp-plugins) can help you set it up. If your connection is already active, you can reuse it.
+**Using version 0.1.0?** Press Ctrl+C to stop the worker and run the installation command again.
+Version 0.1.1 adds the program folder to `PATH` and helps you connect your account before you enter a code.
 
-The worker checks the connection before starting work. The installer does not install an AI app or grant it access.
-
-## 2. Install the worker
-
-> **Check [GitHub Releases](https://github.com/soft-yoo/kaldrix-worker/releases) first.** If the list is empty, wait for the first signed release. The commands below will work once it is published.
-
-Choose your system and copy the entire block into your terminal. The installer downloads
-a prebuilt program for x64 or ARM64. It verifies the signature on the file list and checks
-the program’s checksum before installing it in your user directory. You can install the
-worker without npm, Node.js or Bun.
+Paste the **entire command** for your system. The installer verifies the signature on the file list
+and checks the program’s checksum. It installs the worker for your user account without npm, Node.js or Bun.
+To keep your current `PATH`, [download the script](https://github.com/soft-yoo/kaldrix-worker/releases/latest)
+and run it from the download folder with `-NoPath` on Windows or `--no-path` on macOS and Linux.
 
 ### Windows · PowerShell
 
 ```powershell
-& {
-  $ErrorActionPreference = "Stop"
-  $file = Join-Path $env:TEMP ("kaldrix-" + [guid]::NewGuid() + ".ps1")
-  try {
-    try {
-      Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/soft-yoo/kaldrix-worker/releases/latest/download/install.ps1" -OutFile $file
-    } catch { throw "Kaldrix Worker / GitHub Releases: $($_.Exception.Message)" }
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File $file
-    if ($LASTEXITCODE -ne 0) { throw "Kaldrix Worker / PowerShell: $LASTEXITCODE" }
-  } finally {
-    Remove-Item -LiteralPath $file -ErrorAction SilentlyContinue
-  }
-}
+& { $ErrorActionPreference = "Stop"; $file = Join-Path $env:TEMP ("kaldrix-" + [guid]::NewGuid() + ".ps1"); try { Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/soft-yoo/kaldrix-worker/releases/latest/download/install.ps1" -OutFile $file; powershell.exe -NoProfile -ExecutionPolicy Bypass -File $file; if ($LASTEXITCODE -ne 0) { throw "Kaldrix Worker / PowerShell: $LASTEXITCODE" } } finally { Remove-Item -LiteralPath $file -ErrorAction SilentlyContinue } }
 ```
 
 ### macOS and Linux · Terminal
 
-You need Bash, curl and OpenSSL.
+You need Bash, curl and OpenSSL. If you use fish, enter `bash` first.
 
 ```bash
-(
-  file=$(mktemp) || exit 1
-  trap 'rm -f -- "$file"' EXIT
-  curl -q -fsSL --proto '=https' --proto-redir '=https' -o "$file" \
-    https://github.com/soft-yoo/kaldrix-worker/releases/latest/download/install.sh &&
-  bash "$file"
-)
+(file=$(mktemp) || exit 1; trap 'rm -f -- "$file"' EXIT; curl -q -fsSL --proto '=https' --proto-redir '=https' -o "$file" https://github.com/soft-yoo/kaldrix-worker/releases/latest/download/install.sh && bash "$file")
 ```
 
-You can also download `install.ps1` for Windows or `install.sh` for macOS and Linux
-from the release. In the download folder, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`
-or `bash install.sh`. Your organization’s Windows policies still apply.
+### After installation
 
-## 3. Connect your computer
+**Open a new terminal** and run `kaldrix-agent-worker --version`. If your terminal can’t find the
+command, use the full path from the app or run the command the installer printed to set `PATH`.
+If your computer is already connected, [start your agent](#run).
 
-1. Run the command that the installer printed to set `PATH`. You can also use the full program path.
-2. Open **Tools → Agents** in Kaldrix. Choose a name, instructions and the program with your active MCP connection. Select **Save and connect computer**.
-3. Copy the `connect` command from Kaldrix into your terminal. Check the Kaldrix address. Generate a code and enter it only when prompted. Keep it private. It expires in 10 minutes.
-4. Run the `run` command from the app and leave the terminal open. Each profile can connect to one computer.
-5. Open an estimate and select the **My agents** icon in its header. Check **Attach estimate** and confirm the name. The agent receives up to the first 50 items and can see prices only if you have access to them.
-6. Type “Which items should I check before sending this quote?” and select **Send**.
+<a id="mcp"></a>
 
-Only you control your agent. Your AI provider receives your message, instructions, recent
-replies and the data you select. The agent can suggest improvements but cannot edit data in Kaldrix.
+## 2. Sign in and connect to Kaldrix MCP
 
-## 4. Check your connection and updates
+Choose **one** program from the table. Click its name and follow the installation guide.
+Open a new terminal. Signing in to the desktop app alone isn’t enough.
 
-Replace `roof` with the profile identifier from Kaldrix.
+| Program and installation | Check version | Sign in | Check sign-in |
+| --- | --- | --- | --- |
+| [Codex CLI](https://developers.openai.com/codex/cli/) | `codex --version` | `codex login` | `codex login status` |
+| [Claude Code](https://code.claude.com/docs/en/setup) | `claude --version` | `claude auth login` | `claude auth status` |
+
+1. In **Tools → Agents**, name your agent, choose the program and describe how the agent should work. Select **Save and connect computer**, or **Connect computer** for an existing profile.
+2. Select your system and **Already installed**. Copy the entire `connect` command into your terminal. It includes the full path, profile ID and either `--provider codex` or `--provider claude`.
+3. If the worker offers to sign you in or connect to MCP, confirm. In your browser, approve access for the **same Kaldrix account and company** as in the app.
+   - **Codex CLI** may find global instructions in `AGENTS.md`. Allow it to create a separate folder for this profile and sign in again there.
+   - If you use **Claude Code**, open a second terminal and run `claude`. Enter `/mcp` and select the server shown by the worker (usually `kaldrix`). Connect your account, return to the first terminal and confirm the connection check.
+4. **Only when the terminal asks for a code**, select **Generate a one-time code** in Kaldrix. Paste it only in that terminal. It expires in 10 minutes. [Can’t get a code?](#access)
+
+<a id="run"></a>
+
+## 3. Start your agent
+
+Under **Start the agent**, copy the `run` command and run it in your terminal. Leave the window open.
+When your agent shows as **Online**, open an estimate and select **My agents → Attach estimate**.
+Check the name and ask “Which items should I check before sending this quote?”
+
+Only you can see your profile and chats in Kaldrix. Your AI provider receives your message,
+instructions, recent messages and the details you attach. The agent can read up to the first 50
+estimate rows. It can see prices only if you belong to the company’s team and have access to prices.
+The agent can suggest improvements but cannot change data in Kaldrix.
+
+<a id="access"></a>
+
+## If Kaldrix won’t issue a code
+
+1. Press Ctrl+C to stop `connect`. Run the command shown below the missing MCP access message. If you use an example below, choose your program and replace `roof` with the value after `--profile` in the app.
+
+   **Codex CLI**
+   ```text
+   kaldrix-agent-worker setup codex --server https://api.kaldrix.pl/core-service --profile roof --reauthorize
+   ```
+
+   **Claude Code**
+   ```text
+   kaldrix-agent-worker setup claude --server https://api.kaldrix.pl/core-service --profile roof --reauthorize
+   ```
+
+2. Confirm you want to reconnect. Select the correct account and company in your browser. In Claude Code, use `/mcp`.
+3. Run the entire `connect` command from the app again. Generate a new code when the terminal asks for one.
+
+## Manual MCP setup
+
+Skip this section if your account is already connected. Add the server only once.
+
+### [Codex CLI](https://developers.openai.com/codex/mcp/)
+
+If Codex uses a separate folder for your agent, use the `connect` wizard. For a regular profile,
+run `codex mcp list`. If Kaldrix is missing, add the server.
+
+```text
+codex mcp add kaldrix --url https://api.kaldrix.pl/mcp
+```
+
+If no sign-in window opens, run `codex mcp login kaldrix`. Approve access in your browser.
+Check the connection with `codex mcp list`.
+
+### [Claude Code](https://code.claude.com/docs/en/mcp)
+
+Run `claude mcp get kaldrix`. If the server is missing, add it.
+
+```text
+claude mcp add --transport http --scope user kaldrix https://api.kaldrix.pl/mcp
+```
+
+Run `claude`, enter `/mcp`, select `kaldrix` and approve access in your browser.
+Run `claude mcp get kaldrix` again to check.
+
+## Resuming work and updating
+
+Replace `roof` with the profile ID from the app.
 
 | Action | Command |
 | --- | --- |
@@ -85,9 +128,8 @@ Replace `roof` with the profile identifier from Kaldrix.
 | Download a verified installer | `kaldrix-agent-worker update` |
 | Disconnect the computer | `kaldrix-agent-worker disconnect --profile roof` |
 
-Before switching programs, wait for pending tasks to finish. Sign in to the new program
-and enable Kaldrix MCP for the same company. If Codex uses global instructions, set up
-a separate `CODEX_HOME` and configure sign-in and MCP there.
+After `update`, run the installation command it prints. Before switching programs, wait for pending
+tasks to finish and connect the other program to Kaldrix MCP for the same company.
 
-Closing your terminal stops the worker from receiving questions. To revoke access,
-select **Disconnect computer** in Kaldrix. You can do this even if your computer is offline.
+Each profile can connect to one computer. Closing the terminal stops the worker.
+To revoke access, select **Computer → Disconnect computer** in Kaldrix, even if your computer is offline.
