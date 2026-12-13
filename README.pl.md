@@ -8,7 +8,16 @@ i czy firma włączyła połączenia w **Ustawienia → Firma → Serwer MCP**.
 ## 1. Zainstaluj Kaldrix Agent Worker
 
 **Masz wersję starszą niż 0.1.2?** Zatrzymaj program skrótem Ctrl+C i ponownie uruchom polecenie instalacji.
-Wersja 0.1.1 dodaje katalog programu do `PATH` i pomaga połączyć konto przed wpisaniem kodu.
+
+**Najprościej z profilu.** Zainstaluj [Codex CLI lub Claude Code](#mcp). W [Kaldrix → Agenci](https://app.kaldrix.pl/ai)
+wybierz **Połącz komputer** przy swoim agencie. Skopiuj polecenie instalacji dla swojego systemu i wklej je do terminala.
+Instalator zna już wybrany program i profil. Odpowiadaj `tak` lub `yes`, jeśli zgadzasz się na proponowany krok.
+W przeglądarce zatwierdź dostęp do firmy. Kiedy zobaczysz kod w terminalu, przejdź do [kroku 2, punktu 5](#mcp).
+
+**Instalacja bez profilu.** Poniższe polecenia sprawdzą, czy masz Codex CLI lub Claude Code,
+i pomogą skonfigurować MCP. Profil połączysz później poleceniem `connect` z aplikacji.
+Żeby pominąć pytania, uruchom pobrany skrypt z opcją `-NoSetup` na Windowsie lub `--no-setup` na macOS i Linuksie.
+
 
 Wklej **całe polecenie** dla swojego systemu. Instalator sprawdza podpis listy plików i sumę
 kontrolną programu. Instaluje go na Twoim koncie, bez npm, Node.js i Bun.
@@ -62,7 +71,7 @@ Otwórz nowy terminal. Samo logowanie do aplikacji na pulpicie nie wystarczy.
 
 ## 3. Uruchom agenta
 
-W sekcji **Uruchom agenta** skopiuj polecenie `run` i wykonaj je w terminalu. Zostaw okno otwarte.
+Potwierdź uruchomienie w terminalu. Jeśli pominiesz ten krok, skopiuj polecenie `run` z sekcji **Uruchom agenta** i wykonaj je w terminalu. Zostaw okno otwarte.
 Jeśli włączyłeś dostęp do kosztorysów, poczekaj na stan **Dostępny**, otwórz kosztorys i wybierz **Moi agenci → Dołącz kosztorys**.
 Sprawdź nazwę i zapytaj „Które pozycje warto sprawdzić przed wysłaniem oferty?”.
 
@@ -139,6 +148,7 @@ W przykładach zastąp `dach` identyfikatorem profilu z aplikacji.
 | Chcę | Polecenie |
 | --- | --- |
 | Zobaczyć pomoc | `kaldrix-agent-worker help` |
+| Powtórzyć konfigurację MCP | `kaldrix-agent-worker onboard` |
 | Sprawdzić stan | `kaldrix-agent-worker status --profile dach` |
 | Sprawdzić konfigurację | `kaldrix-agent-worker doctor --profile dach` |
 | Wznowić pracę | `kaldrix-agent-worker run --profile dach` |

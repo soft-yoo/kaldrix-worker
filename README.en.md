@@ -8,7 +8,16 @@ and that your company has enabled connections in **Settings → Company → MCP 
 ## 1. Install Kaldrix Agent Worker
 
 **Using a version older than 0.1.2?** Press Ctrl+C to stop the worker and run the installation command again.
-Version 0.1.1 adds the program folder to `PATH` and helps you connect your account before you enter a code.
+
+**Start from your profile.** Install [Codex CLI or Claude Code](#mcp). In [Kaldrix → Agents](https://app.kaldrix.pl/ai),
+select **Connect computer** for your agent. Copy the installation command for your system and paste it into your terminal.
+The installer already knows your program and profile. Answer `yes` for the steps you agree to.
+Approve access to your company in the browser. When a code appears in the terminal, continue at [step 2, item 5](#mcp).
+
+**Installation without a profile.** The commands below detect Codex CLI or Claude Code and help you set up MCP.
+Use the `connect` command from the app to pair your profile later. To skip the prompts, run the downloaded script with
+`-NoSetup` on Windows or `--no-setup` on macOS and Linux.
+
 
 Paste the **entire command** for your system. The installer verifies the signature on the file list
 and checks the program’s checksum. It installs the worker for your user account without npm, Node.js or Bun.
@@ -62,7 +71,7 @@ Open a new terminal. Signing in to the desktop app alone isn’t enough.
 
 ## 3. Start your agent
 
-Under **Start the agent**, copy the `run` command and run it in your terminal. Leave the window open.
+Confirm startup in the terminal. If you skip this step, copy the `run` command under **Start the agent** and run it in your terminal. Leave the window open.
 If you allowed estimates, wait for **Online**, open an estimate and select **My agents → Attach estimate**.
 Check the name and ask “Which items should I check before sending this quote?”
 
@@ -139,6 +148,7 @@ Replace `roof` with the profile ID from the app.
 | Action | Command |
 | --- | --- |
 | Show help | `kaldrix-agent-worker help` |
+| Run MCP setup again | `kaldrix-agent-worker onboard` |
 | Check status | `kaldrix-agent-worker status --profile roof` |
 | Check setup | `kaldrix-agent-worker doctor --profile roof` |
 | Resume work | `kaldrix-agent-worker run --profile roof` |
