@@ -1,4 +1,4 @@
-# Kaldrix Agent Worker · Beta 0.1.2
+# Kaldrix Agent Worker · Beta
 
 [Home](https://github.com/soft-yoo/kaldrix-worker) · [Polski](https://github.com/soft-yoo/kaldrix-worker/blob/main/README.pl.md) · **English** · [Releases](https://github.com/soft-yoo/kaldrix-worker/releases)
 
@@ -17,7 +17,7 @@ The installer already knows your program and profile. Answer `yes` for the steps
 Approve access to your company in the browser. When a code appears in the terminal, continue at [step 2, item 5](#mcp).
 
 **Installation without a profile.** The commands below detect Codex CLI or Claude Code and help you set up MCP.
-Use the `connect` command from the app to pair your profile later. To skip the prompts, run the downloaded script with
+Use the `connect` command from the app to pair your profile later. To skip profile and MCP setup, run the downloaded script with
 `-NoSetup` on Windows or `--no-setup` on macOS and Linux.
 
 
@@ -46,6 +46,18 @@ You need Bash, curl and OpenSSL. If you use fish, enter `bash` first.
 command, use the full path from the app or run the command the installer printed to set `PATH`.
 If your computer is already connected, [start your agent](#run).
 
+### What happens if I paste the command again?
+
+Starting with installer 0.1.3, the same command installs or updates the worker.
+Installer 0.1.2 may print `installed` again and replace the file in the same folder.
+
+- **`already up to date`** means you already have this version. The installer skips the worker download. You can still finish setup.
+- **`Update Kaldrix Agent Worker from … to …?`** shows both versions. Wait for tasks to finish and stop the worker. Type `y` to update or press Enter to keep your current version.
+- **`Replace the existing worker`** means the installer could not identify the file. If you’re unsure, press Enter.
+
+Updates keep your profiles. Restart the worker to use the new version.
+If you’re connecting this computer for the first time, select **Connect computer → Already installed** and paste the `connect` command from your profile.
+
 <a id="mcp"></a>
 
 ## 2. Sign in and connect to Kaldrix MCP
@@ -58,7 +70,7 @@ Open a new terminal. Signing in to the desktop app alone isn’t enough.
 | [Codex CLI](https://developers.openai.com/codex/cli/) | `codex --version` | `codex login` | `codex login status` |
 | [Claude Code](https://code.claude.com/docs/en/setup) | `claude --version` | `claude auth login` | `claude auth status` |
 
-1. In **Tools → Agents**, name your agent, choose the program and describe how the agent should work. Select **Save and connect computer**, or **Connect computer** for an existing profile.
+1. In **Tools → Agents**, select **Add an agent** or tap **+** on your phone. Name your agent, choose the program and describe how the agent should work. Select **Save and connect computer**, or **Connect computer** for an existing profile.
 2. Select your system and **Already installed**. Copy the entire `connect` command into your terminal. It includes the full path, profile ID and either `--provider codex` or `--provider claude`.
 3. Sign in to your AI program. If the [Kaldrix plugin](https://github.com/soft-yoo/kaldrix-mcp-plugins) is missing, you can agree to install it in the terminal. It adds instructions. You can also use MCP without it.
    - **Codex CLI** may ask for a separate folder if it finds global instructions in `AGENTS.md`. Sign in again there. If device sign-in is enabled on your OpenAI account, you can append `--device-auth` to the command. Only enter the Codex sign-in code on the OpenAI website.
@@ -67,7 +79,7 @@ Open a new terminal. Signing in to the desktop app alone isn’t enough.
 5. Within 10 minutes, open your profile in [Kaldrix](https://app.kaldrix.pl/ai) and enter the eight characters from **your own terminal** in **Code from your terminal**. Select **Check code**. Check the program and operating system. If you don’t recognize them, select **Deny**.
 6. For a basic chat, leave just messages and replies enabled. To attach data, select the categories you need, for example **Estimates** and optionally **Prices**. Select **Allow and connect**. Keep the terminal open. It picks up your approval automatically.
 
-**Older pairing method.** Select **Connect manually**. In version 0.1.2, use the command with `--manual`. Omit this option in older versions. When the terminal asks, generate a code in the app and paste it into the terminal. This uses your MCP permissions without an additional choice of device scopes. [Missing MCP access?](#access)
+**Older pairing method.** Select **Connect manually**. In version 0.1.2 or later, use the command with `--manual`. Omit this option in older versions. When the terminal asks, generate a code in the app and paste it into the terminal. This uses your MCP permissions without an additional choice of device scopes. [Missing MCP access?](#access)
 
 <a id="run"></a>
 
@@ -150,7 +162,18 @@ MCP connects the program to Kaldrix. The plugin gives AI guidance for projects a
 You still approve access in your browser. When connecting to kaldrix.pl, worker 0.1.2 can offer to
 install the plugin from [GitHub](https://github.com/soft-yoo/kaldrix-mcp-plugins).
 
-Skip these commands if the wizard installed the plugin. For a separate Codex home, use the wizard.
+**If the wizard offers to install from the worker**, the plugin is included. You can install it without npm or downloading from GitHub. It helps you work directly in the terminal. For requests from the app, the agent uses only the information shared with it, without plugins or tools.
+
+**Updating the bundled plugin.** Run `kaldrix-agent-worker update check`, then `kaldrix-agent-worker update`. Follow the instructions to run the downloaded installer. Choose one command below and replace `roof` with the value after `--profile` in the app.
+
+```text
+kaldrix-agent-worker setup codex --server https://api.kaldrix.pl/core-service --profile roof
+kaldrix-agent-worker setup claude --server https://api.kaldrix.pl/core-service --profile roof
+```
+
+If the worker includes a newer plugin, review the versions. After confirming, restart your AI program. You do not need to disconnect the computer. Existing GitHub marketplaces stay in place.
+
+**Installing from GitHub.** Skip these commands if the wizard installed the plugin. For a separate Codex home, use the wizard.
 For manual setup, choose only your program. If you already have a `kaldrix` marketplace, check its
 source with `codex plugin marketplace list --json` or `claude plugin marketplace list --json`.
 Skip the marketplace add command. Claude Code users can also keep the

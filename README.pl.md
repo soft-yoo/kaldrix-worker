@@ -1,4 +1,4 @@
-# Kaldrix Agent Worker · Beta 0.1.2
+# Kaldrix Agent Worker · Beta
 
 [Start](https://github.com/soft-yoo/kaldrix-worker) · **Polski** · [English](https://github.com/soft-yoo/kaldrix-worker/blob/main/README.en.md) · [Wydania](https://github.com/soft-yoo/kaldrix-worker/releases)
 
@@ -18,7 +18,7 @@ W przeglądarce zatwierdź dostęp do firmy. Kiedy zobaczysz kod w terminalu, pr
 
 **Instalacja bez profilu.** Poniższe polecenia sprawdzą, czy masz Codex CLI lub Claude Code,
 i pomogą skonfigurować MCP. Profil połączysz później poleceniem `connect` z aplikacji.
-Żeby pominąć pytania, uruchom pobrany skrypt z opcją `-NoSetup` na Windowsie lub `--no-setup` na macOS i Linuksie.
+Żeby pominąć konfigurację profilu i MCP, uruchom pobrany skrypt z opcją `-NoSetup` na Windowsie lub `--no-setup` na macOS i Linuksie.
 
 
 Wklej **całe polecenie** dla swojego systemu. Instalator sprawdza podpis listy plików i sumę
@@ -46,6 +46,18 @@ Potrzebujesz narzędzi Bash, curl i OpenSSL. Jeśli używasz fish, wpisz najpier
 polecenia, użyj pełnej ścieżki z aplikacji lub polecenia ustawiającego `PATH` z instalatora.
 Jeśli komputer jest już połączony, [uruchom agenta](#run).
 
+### Co się stanie, gdy ponownie wkleję polecenie?
+
+Od wersji 0.1.3 tym samym poleceniem możesz zainstalować lub zaktualizować program.
+Instalator 0.1.2 może ponownie wyświetlić `installed` i zastąpić plik w tym samym folderze.
+
+- **`already up to date`** oznacza, że masz już tę wersję. Instalator pomija pobieranie programu. Możesz dokończyć konfigurację.
+- **`Update Kaldrix Agent Worker from … to …?`** pokazuje obie wersje. Poczekaj na zakończenie zadań i zatrzymaj program. Wpisz `y`, aby go zaktualizować, lub naciśnij Enter, żeby zachować obecną wersję.
+- **`Replace the existing worker`** oznacza, że instalator nie rozpoznał pliku. Jeśli masz wątpliwości, naciśnij Enter.
+
+Aktualizacja zachowuje profile. Uruchom program ponownie, żeby używać nowej wersji.
+Jeśli dopiero łączysz komputer, wybierz **Połącz komputer → Mam już program** i wklej polecenie `connect` z profilu.
+
 <a id="mcp"></a>
 
 ## 2. Zaloguj się i połącz z MCP Kaldrix
@@ -58,7 +70,7 @@ Otwórz nowy terminal. Samo logowanie do aplikacji na pulpicie nie wystarczy.
 | [Codex CLI](https://developers.openai.com/codex/cli/) | `codex --version` | `codex login` | `codex login status` |
 | [Claude Code](https://code.claude.com/docs/en/setup) | `claude --version` | `claude auth login` | `claude auth status` |
 
-1. W **Narzędzia → Agenci** wpisz imię, wybierz program i opisz sposób pracy. Wybierz **Zapisz i połącz komputer** lub przy istniejącym profilu **Połącz komputer**.
+1. W **Narzędzia → Agenci** wybierz **Dodaj agenta** lub **+** na telefonie. Wpisz imię, wybierz program i opisz sposób pracy. Wybierz **Zapisz i połącz komputer** lub przy istniejącym profilu **Połącz komputer**.
 2. Wybierz swój system i **Mam już program**. Skopiuj do terminala całe polecenie `connect`. Zawiera pełną ścieżkę, identyfikator profilu i opcję `--provider codex` lub `--provider claude`.
 3. Zaloguj się do programu AI. Jeśli brakuje [wtyczki Kaldrix](https://github.com/soft-yoo/kaldrix-mcp-plugins), możesz zgodzić się na instalację w terminalu. Wtyczka dodaje instrukcje. Połączenie MCP działa także bez niej.
    - **Codex CLI** może poprosić o osobny katalog, jeśli masz globalne instrukcje w `AGENTS.md`. Zaloguj się w tym katalogu. Gdy na koncie OpenAI jest włączone logowanie kodem urządzenia, możesz dopisać `--device-auth` do polecenia. Kod logowania Codexa wpisz tylko na stronie OpenAI.
@@ -67,7 +79,7 @@ Otwórz nowy terminal. Samo logowanie do aplikacji na pulpicie nie wystarczy.
 5. W ciągu 10 minut wpisz ośmioznakowy **kod z własnego terminala** w polu **Kod z terminala** przy profilu w [Kaldrix](https://app.kaldrix.pl/ai). Wybierz **Sprawdź kod**. Sprawdź program i system komputera. Jeśli ich nie rozpoznajesz, wybierz **Odmów**.
 6. Do rozmowy wystarczą wiadomości i odpowiedzi. Jeśli chcesz dołączać dane, zaznacz odpowiednie rodzaje, np. **Kosztorysy** i opcjonalnie **Ceny**. Wybierz **Zezwól i połącz**. Zostaw terminal otwarty. Sam odbierze potwierdzenie.
 
-**Starszy sposób łączenia.** Wybierz **Połącz ręcznie**. W wersji 0.1.2 użyj polecenia z `--manual`. W starszej pomiń tę opcję. Dopiero gdy terminal poprosi o kod, wygeneruj go w aplikacji i wklej w terminalu. Ta metoda korzysta z uprawnień MCP bez dodatkowego wyboru zakresów urządzenia. [Brak dostępu do MCP?](#access)
+**Starszy sposób łączenia.** Wybierz **Połącz ręcznie**. Od wersji 0.1.2 użyj polecenia z `--manual`. W starszej pomiń tę opcję. Dopiero gdy terminal poprosi o kod, wygeneruj go w aplikacji i wklej w terminalu. Ta metoda korzysta z uprawnień MCP bez dodatkowego wyboru zakresów urządzenia. [Brak dostępu do MCP?](#access)
 
 <a id="run"></a>
 
@@ -150,7 +162,18 @@ MCP łączy program z Kaldrix. Wtyczka podpowiada AI, jak pracować z projektami
 Nadal samodzielnie zatwierdzasz dostęp w przeglądarce. Podczas łączenia z kaldrix.pl wersja 0.1.2
 może zaproponować instalację z [GitHuba](https://github.com/soft-yoo/kaldrix-mcp-plugins).
 
-Jeśli kreator zainstalował wtyczkę, pomiń polecenia. Przy osobnym katalogu Codexa skorzystaj z kreatora.
+**Jeśli kreator proponuje instalację z programu**, wtyczka jest już w paczce. Możesz ją dodać bez npm i pobierania z GitHuba. Pomaga w pracy bezpośrednio w terminalu. Przy zleceniach z aplikacji agent korzysta tylko z przekazanych danych, bez wtyczek i narzędzi.
+
+**Aktualizacja z paczki.** Wpisz `kaldrix-agent-worker update check`, a potem `kaldrix-agent-worker update`. Uruchom pobrany instalator zgodnie ze wskazówkami. Wybierz jedno z poniższych poleceń i zastąp `dach` wartością po `--profile` z aplikacji.
+
+```text
+kaldrix-agent-worker setup codex --server https://api.kaldrix.pl/core-service --profile dach
+kaldrix-agent-worker setup claude --server https://api.kaldrix.pl/core-service --profile dach
+```
+
+Jeśli w paczce jest nowsza wtyczka, porównaj wersje. Po potwierdzeniu uruchom ponownie program AI. Nie musisz odłączać komputera. Katalog z GitHuba pozostaje bez zmian.
+
+**Instalacja z GitHuba.** Jeśli kreator zainstalował wtyczkę, pomiń polecenia. Przy osobnym katalogu Codexa skorzystaj z kreatora.
 Przy ręcznej instalacji wybierz tylko swój program. Jeśli masz już katalog `kaldrix`, sprawdź jego
 źródło przez `codex plugin marketplace list --json` lub `claude plugin marketplace list --json`.
 Nie dodawaj go ponownie. W Claude Code możesz też zachować
