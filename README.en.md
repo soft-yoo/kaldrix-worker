@@ -144,6 +144,39 @@ Run `claude mcp get kaldrix` again to check.
 
 If the server uses a custom name, set `KALDRIX_CLAUDE_MCP_NAME` to that name in the terminal you use for the worker. It will check only that entry.
 
+### Kaldrix plugin for Codex and Claude Code (optional)
+
+MCP connects the program to Kaldrix. The plugin gives AI guidance for projects and estimates.
+You still approve access in your browser. When connecting to kaldrix.pl, worker 0.1.2 can offer to
+install the plugin from [GitHub](https://github.com/soft-yoo/kaldrix-mcp-plugins).
+
+Skip these commands if the wizard installed the plugin. For a separate Codex home, use the wizard.
+For manual setup, choose only your program. If you already have a `kaldrix` marketplace, check its
+source with `codex plugin marketplace list --json` or `claude plugin marketplace list --json`.
+Skip the marketplace add command. Claude Code users can also keep the
+[official Claude marketplace for Kaldrix](https://github.com/soft-yoo/kaldrix-claude-plugin).
+If you do not recognize the source, stop the installation.
+
+**Codex CLI**
+
+```text
+codex plugin marketplace add soft-yoo/kaldrix-mcp-plugins
+codex plugin add kaldrixprod@kaldrix
+codex plugin list --json
+```
+
+**Claude Code**
+
+```text
+claude plugin marketplace add soft-yoo/kaldrix-mcp-plugins
+claude plugin install kaldrixprod@kaldrix
+claude plugin list --json
+```
+
+Look for `kaldrixprod@kaldrix` in the list and start a new session.
+[How to update the plugin](https://github.com/soft-yoo/kaldrix-mcp-plugins#how-to-update).
+Worker 0.1.2 and the GitHub plugin are updated separately.
+
 ### Cursor CLI and MCP
 
 If `cursor-agent --version` reports a supported Grok Build version, sign in with `cursor-agent login`.

@@ -144,6 +144,39 @@ Sprawdź ponownie `claude mcp get kaldrix`.
 
 Jeśli serwer ma własną nazwę, ustaw zmienną `KALDRIX_CLAUDE_MCP_NAME` na tę nazwę w terminalu, w którym używasz workera. Sprawdzi tylko ten wpis.
 
+### Wtyczka Kaldrix do Codexa i Claude Code (opcjonalna)
+
+MCP łączy program z Kaldrix. Wtyczka podpowiada AI, jak pracować z projektami i kosztorysami.
+Nadal samodzielnie zatwierdzasz dostęp w przeglądarce. Podczas łączenia z kaldrix.pl wersja 0.1.2
+może zaproponować instalację z [GitHuba](https://github.com/soft-yoo/kaldrix-mcp-plugins).
+
+Jeśli kreator zainstalował wtyczkę, pomiń polecenia. Przy osobnym katalogu Codexa skorzystaj z kreatora.
+Przy ręcznej instalacji wybierz tylko swój program. Jeśli masz już katalog `kaldrix`, sprawdź jego
+źródło przez `codex plugin marketplace list --json` lub `claude plugin marketplace list --json`.
+Nie dodawaj go ponownie. W Claude Code możesz też zachować
+[oficjalny katalog dla Claude](https://github.com/soft-yoo/kaldrix-claude-plugin).
+Jeśli nie rozpoznajesz źródła, przerwij instalację.
+
+**Codex CLI**
+
+```text
+codex plugin marketplace add soft-yoo/kaldrix-mcp-plugins
+codex plugin add kaldrixprod@kaldrix
+codex plugin list --json
+```
+
+**Claude Code**
+
+```text
+claude plugin marketplace add soft-yoo/kaldrix-mcp-plugins
+claude plugin install kaldrixprod@kaldrix
+claude plugin list --json
+```
+
+Na liście odszukaj `kaldrixprod@kaldrix` i rozpocznij nową rozmowę.
+[Jak zaktualizować wtyczkę](https://github.com/soft-yoo/kaldrix-mcp-plugins#jak-zaktualizować-połączenie).
+Aktualizacja workera 0.1.2 i wtyczki z GitHuba to oddzielne czynności.
+
 ### Cursor CLI i MCP
 
 Jeśli polecenie `cursor-agent --version` wskazuje obsługiwaną wersję Grok Build, zaloguj się przez `cursor-agent login`.
