@@ -1,4 +1,4 @@
-# Kaldrix Agent Worker · Beta 0.1.1
+# Kaldrix Agent Worker · Beta 0.1.2
 
 [Home](https://github.com/soft-yoo/kaldrix-worker) · [Polski](https://github.com/soft-yoo/kaldrix-worker/blob/main/README.pl.md) · **English** · [Releases](https://github.com/soft-yoo/kaldrix-worker/releases)
 
@@ -7,7 +7,7 @@ and that your company has enabled connections in **Settings → Company → MCP 
 
 ## 1. Install Kaldrix Agent Worker
 
-**Using version 0.1.0?** Press Ctrl+C to stop the worker and run the installation command again.
+**Using a version older than 0.1.2?** Press Ctrl+C to stop the worker and run the installation command again.
 Version 0.1.1 adds the program folder to `PATH` and helps you connect your account before you enter a code.
 
 Paste the **entire command** for your system. The installer verifies the signature on the file list
@@ -49,17 +49,21 @@ Open a new terminal. Signing in to the desktop app alone isn’t enough.
 
 1. In **Tools → Agents**, name your agent, choose the program and describe how the agent should work. Select **Save and connect computer**, or **Connect computer** for an existing profile.
 2. Select your system and **Already installed**. Copy the entire `connect` command into your terminal. It includes the full path, profile ID and either `--provider codex` or `--provider claude`.
-3. If the worker offers to sign you in or connect to MCP, confirm. In your browser, approve access for the **same Kaldrix account and company** as in the app.
-   - **Codex CLI** may find global instructions in `AGENTS.md`. Allow it to create a separate folder for this profile and sign in again there.
-   - If you use **Claude Code**, open a second terminal and run `claude`. Enter `/mcp` and select the server shown by the worker (usually `kaldrix`). Connect your account, return to the first terminal and confirm the connection check.
-4. **Only when the terminal asks for a code**, select **Generate a one-time code** in Kaldrix. Paste it only in that terminal. It expires in 10 minutes. [Can’t get a code?](#access)
+3. Sign in to your AI program. If the [Kaldrix plugin](https://github.com/soft-yoo/kaldrix-mcp-plugins) is missing, you can agree to install it in the terminal. It adds instructions. You can also use MCP without it.
+   - **Codex CLI** may ask for a separate folder if it finds global instructions in `AGENTS.md`. Sign in again there. If device sign-in is enabled on your OpenAI account, you can append `--device-auth` to the command. Only enter the Codex sign-in code on the OpenAI website.
+   - **Claude Code** can start MCP sign-in from the terminal. With older versions, run `claude` in a second terminal, enter `/mcp`, select the server shown and return to the first terminal.
+4. If the MCP connection is missing, confirm the server addition. Choose the **same Kaldrix account and company** in your browser and in the app.
+5. Within 10 minutes, open your profile in [Kaldrix](https://app.kaldrix.pl/ai) and enter the eight characters from **your own terminal** in **Code from your terminal**. Select **Check code**. Check the program and operating system. If you don’t recognize them, select **Deny**.
+6. For a basic chat, leave just messages and replies enabled. To attach data, select the categories you need, for example **Estimates** and optionally **Prices**. Select **Allow and connect**. Keep the terminal open. It picks up your approval automatically.
+
+**Older pairing method.** Select **Connect manually**. In version 0.1.2, use the command with `--manual`. Omit this option in older versions. When the terminal asks, generate a code in the app and paste it into the terminal. This uses your MCP permissions without an additional choice of device scopes. [Missing MCP access?](#access)
 
 <a id="run"></a>
 
 ## 3. Start your agent
 
 Under **Start the agent**, copy the `run` command and run it in your terminal. Leave the window open.
-When your agent shows as **Online**, open an estimate and select **My agents → Attach estimate**.
+If you allowed estimates, wait for **Online**, open an estimate and select **My agents → Attach estimate**.
 Check the name and ask “Which items should I check before sending this quote?”
 
 Only you can see your profile and chats in Kaldrix. Your AI provider receives your message,
@@ -69,7 +73,7 @@ The agent can suggest improvements but cannot change data in Kaldrix.
 
 <a id="access"></a>
 
-## If Kaldrix won’t issue a code
+## If you can’t approve access
 
 1. Press Ctrl+C to stop `connect`. Run the command shown below the missing MCP access message. If you use an example below, choose your program and replace `roof` with the value after `--profile` in the app.
 
@@ -83,8 +87,15 @@ The agent can suggest improvements but cannot change data in Kaldrix.
    kaldrix-agent-worker setup claude --server https://api.kaldrix.pl/core-service --profile roof --reauthorize
    ```
 
-2. Confirm you want to reconnect. Select the correct account and company in your browser. In Claude Code, use `/mcp`.
-3. Run the entire `connect` command from the app again. Generate a new code when the terminal asks for one.
+2. Confirm you want to reconnect. Select the correct account and company in your browser. In older versions of Claude Code, use `/mcp`.
+3. Run the entire `connect` command from the app again. Enter the new terminal code in Kaldrix.
+
+## Chats and access expiry
+
+- **Queue** shows current work and waiting requests. Choose **Open chat** or **New chat**.
+- **More → End chat** stops its requests and moves the chat to **History → Archive**. Select **Restore** to continue. Canceled requests stay canceled. **More → Delete chat** permanently removes the messages after confirmation.
+- Open **Computer** to check the operating system and expiry date. Select **Access** to review permissions. New connections last 30 days. When access expires or you want to change permissions, choose **Disconnect computer**, then **Connect computer**. Run the new `connect` command. The `reload` command checks the current status without renewing access.
+- Disconnecting keeps your chats. **Edit → Delete agent** removes the profile, chats and queue. At its next check the running worker stops and attempts a desktop notification. You also see a terminal message. Your AI account and its separate MCP connection stay unchanged.
 
 ## Manual MCP setup
 
@@ -112,6 +123,14 @@ claude mcp add --transport http --scope user kaldrix https://api.kaldrix.pl/mcp
 
 Run `claude`, enter `/mcp`, select `kaldrix` and approve access in your browser.
 Run `claude mcp get kaldrix` again to check.
+
+If the server uses a custom name, set `KALDRIX_CLAUDE_MCP_NAME` to that name in the terminal you use for the worker. It will check only that entry.
+
+### Cursor CLI and MCP
+
+If `cursor-agent --version` reports a supported Grok Build version, sign in with `cursor-agent login`.
+Run `kaldrix-agent-worker setup cursor --server https://api.kaldrix.pl/core-service` and follow the terminal instructions.
+This helps you add MCP to the CLI. Personal chats with a Kaldrix agent require Codex CLI or Claude Code.
 
 ## Resuming work and updating
 
