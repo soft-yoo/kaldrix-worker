@@ -5,6 +5,8 @@
 Połącz komputer z prywatnym agentem w Kaldrix. Sprawdź, czy masz dostęp do **Narzędzia → Agenci**
 i czy firma włączyła połączenia w **Ustawienia → Firma → Serwer MCP**.
 
+[Połącz MCP](https://kaldrix.pl/pomoc/mcp-quick-start) · [Dodaj agenta krok po kroku](https://kaldrix.pl/pomoc/local-agent)
+
 ## 1. Zainstaluj Kaldrix Agent Worker
 
 **Masz wersję starszą niż 0.1.2?** Zatrzymaj program skrótem Ctrl+C i ponownie uruchom polecenie instalacji.
@@ -79,6 +81,13 @@ Tylko Ty widzisz profil i rozmowy w Kaldrix. Dostawca AI otrzymuje Twoją wiadom
 ostatnie wypowiedzi i dołączone dane. Agent może przeczytać do 50 pierwszych pozycji kosztorysu.
 Ceny widzi tylko wtedy, gdy masz do nich dostęp i należysz do zespołu firmy. Agent proponuje
 poprawki bez zapisywania zmian w Kaldrix.
+
+## Zadania AI
+
+1. Przy łączeniu komputera zaznacz **Zadania**. Otwórz ikonę agenta i wybierz **Zadania AI**.
+2. Wybierz **Dodaj zadanie** lub **Wybierz z tablicy**. Otwórz zapisaną kartę, kliknij **Zleć agentowi** i wyślij pytanie, np. „Jakich wymiarów jeszcze brakuje?”.
+3. Na liście **Zadania AI** wybierz **Kontynuuj**, aby wrócić do rozmowy. Tylko Ty widzisz rozmowę i etykietę **AI**. Osoba przypisana do zadania pozostaje bez zmian.
+4. Aby przekazać ustalenia zespołowi, wybierz **Otwórz zadanie → Kontynuuj → Wstaw do komentarza**. Sprawdź szkic. Dopiero **Dodaj komentarz** udostępni treść osobom z dostępem do zadania.
 
 <a id="access"></a>
 

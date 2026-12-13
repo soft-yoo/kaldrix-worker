@@ -5,6 +5,8 @@
 Connect your computer to your private agent in Kaldrix. Check that you can open **Tools → Agents**
 and that your company has enabled connections in **Settings → Company → MCP server**.
 
+[Connect MCP](https://kaldrix.pl/help/mcp-quick-start) · [Set up an agent step by step](https://kaldrix.pl/help/local-agent)
+
 ## 1. Install Kaldrix Agent Worker
 
 **Using a version older than 0.1.2?** Press Ctrl+C to stop the worker and run the installation command again.
@@ -79,6 +81,13 @@ Only you can see your profile and chats in Kaldrix. Your AI provider receives yo
 instructions, recent messages and the details you attach. The agent can read up to the first 50
 estimate rows. It can see prices only if you belong to the company’s team and have access to prices.
 The agent can suggest improvements but cannot change data in Kaldrix.
+
+## AI tasks
+
+1. When connecting your computer, select **Tasks**. Open the agent icon and choose **AI tasks**.
+2. Select **Add task** or **Choose from board**. Open a saved task, choose **Ask an agent** and send a question such as “Which measurements are still missing?”
+3. Under **AI tasks**, choose **Continue** to return to the conversation. Only you can see the conversation and the **AI** label. The task keeps its assignee.
+4. To share findings, choose **Open task → Continue → Insert into comment**. Review the draft. Only **Add comment** shares it with people who can access the task.
 
 <a id="access"></a>
 
