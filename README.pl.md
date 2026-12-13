@@ -1,14 +1,25 @@
-# Kaldrix Agent Worker · Beta 0.1.1
+# Kaldrix Agent Worker · Beta 0.1.2
 
 [Start](https://github.com/soft-yoo/kaldrix-worker) · **Polski** · [English](https://github.com/soft-yoo/kaldrix-worker/blob/main/README.en.md) · [Wydania](https://github.com/soft-yoo/kaldrix-worker/releases)
 
 Połącz komputer z prywatnym agentem w Kaldrix. Sprawdź, czy masz dostęp do **Narzędzia → Agenci**
 i czy firma włączyła połączenia w **Ustawienia → Firma → Serwer MCP**.
 
+[Połącz MCP](https://kaldrix.pl/pomoc/mcp-quick-start) · [Dodaj agenta krok po kroku](https://kaldrix.pl/pomoc/local-agent)
+
 ## 1. Zainstaluj Kaldrix Agent Worker
 
-**Masz wersję 0.1.0?** Zatrzymaj program skrótem Ctrl+C i ponownie uruchom polecenie instalacji.
-Wersja 0.1.1 dodaje katalog programu do `PATH` i pomaga połączyć konto przed wpisaniem kodu.
+**Masz wersję starszą niż 0.1.2?** Zatrzymaj program skrótem Ctrl+C i ponownie uruchom polecenie instalacji.
+
+**Najprościej z profilu.** Zainstaluj [Codex CLI lub Claude Code](#mcp). W [Kaldrix → Agenci](https://app.kaldrix.pl/ai)
+wybierz **Połącz komputer** przy swoim agencie. Skopiuj polecenie instalacji dla swojego systemu i wklej je do terminala.
+Instalator zna już wybrany program i profil. Odpowiadaj `tak` lub `yes`, jeśli zgadzasz się na proponowany krok.
+W przeglądarce zatwierdź dostęp do firmy. Kiedy zobaczysz kod w terminalu, przejdź do [kroku 2, punktu 5](#mcp).
+
+**Instalacja bez profilu.** Poniższe polecenia sprawdzą, czy masz Codex CLI lub Claude Code,
+i pomogą skonfigurować MCP. Profil połączysz później poleceniem `connect` z aplikacji.
+Żeby pominąć pytania, uruchom pobrany skrypt z opcją `-NoSetup` na Windowsie lub `--no-setup` na macOS i Linuksie.
+
 
 Wklej **całe polecenie** dla swojego systemu. Instalator sprawdza podpis listy plików i sumę
 kontrolną programu. Instaluje go na Twoim koncie, bez npm, Node.js i Bun.
@@ -49,17 +60,21 @@ Otwórz nowy terminal. Samo logowanie do aplikacji na pulpicie nie wystarczy.
 
 1. W **Narzędzia → Agenci** wpisz imię, wybierz program i opisz sposób pracy. Wybierz **Zapisz i połącz komputer** lub przy istniejącym profilu **Połącz komputer**.
 2. Wybierz swój system i **Mam już program**. Skopiuj do terminala całe polecenie `connect`. Zawiera pełną ścieżkę, identyfikator profilu i opcję `--provider codex` lub `--provider claude`.
-3. Jeśli program zaproponuje logowanie lub połączenie z MCP, potwierdź. W przeglądarce zatwierdź dostęp na **tym samym koncie Kaldrix i do tej samej firmy** co w aplikacji.
-   - **Codex CLI** może wykryć globalne instrukcje `AGENTS.md`. Zgódź się na osobny katalog dla tego profilu i zaloguj się tam ponownie.
-   - Jeśli używasz **Claude Code**, w drugim terminalu uruchom `claude`, wpisz `/mcp` i wybierz wskazany serwer (zwykle `kaldrix`). Połącz konto, wróć do pierwszego terminala i potwierdź ponowne sprawdzenie.
-4. **Dopiero gdy terminal poprosi o kod**, wybierz w Kaldrix **Wygeneruj kod jednorazowy**. Wklej go tylko w tym terminalu. Kod jest ważny 10 minut. [Nie możesz uzyskać kodu?](#access)
+3. Zaloguj się do programu AI. Jeśli brakuje [wtyczki Kaldrix](https://github.com/soft-yoo/kaldrix-mcp-plugins), możesz zgodzić się na instalację w terminalu. Wtyczka dodaje instrukcje. Połączenie MCP działa także bez niej.
+   - **Codex CLI** może poprosić o osobny katalog, jeśli masz globalne instrukcje w `AGENTS.md`. Zaloguj się w tym katalogu. Gdy na koncie OpenAI jest włączone logowanie kodem urządzenia, możesz dopisać `--device-auth` do polecenia. Kod logowania Codexa wpisz tylko na stronie OpenAI.
+   - **Claude Code** może rozpocząć logowanie do MCP z terminala. Jeśli masz starszą wersję, uruchom w drugim terminalu `claude`, wpisz `/mcp`, wybierz wskazany serwer i wróć do pierwszego okna.
+4. Jeśli brakuje połączenia MCP, potwierdź dodanie serwera. W przeglądarce wybierz **to samo konto Kaldrix i tę samą firmę**, co w aplikacji.
+5. W ciągu 10 minut wpisz ośmioznakowy **kod z własnego terminala** w polu **Kod z terminala** przy profilu w [Kaldrix](https://app.kaldrix.pl/ai). Wybierz **Sprawdź kod**. Sprawdź program i system komputera. Jeśli ich nie rozpoznajesz, wybierz **Odmów**.
+6. Do rozmowy wystarczą wiadomości i odpowiedzi. Jeśli chcesz dołączać dane, zaznacz odpowiednie rodzaje, np. **Kosztorysy** i opcjonalnie **Ceny**. Wybierz **Zezwól i połącz**. Zostaw terminal otwarty. Sam odbierze potwierdzenie.
+
+**Starszy sposób łączenia.** Wybierz **Połącz ręcznie**. W wersji 0.1.2 użyj polecenia z `--manual`. W starszej pomiń tę opcję. Dopiero gdy terminal poprosi o kod, wygeneruj go w aplikacji i wklej w terminalu. Ta metoda korzysta z uprawnień MCP bez dodatkowego wyboru zakresów urządzenia. [Brak dostępu do MCP?](#access)
 
 <a id="run"></a>
 
 ## 3. Uruchom agenta
 
-W sekcji **Uruchom agenta** skopiuj polecenie `run` i wykonaj je w terminalu. Zostaw okno otwarte.
-Gdy agent będzie **Dostępny**, otwórz kosztorys i wybierz **Moi agenci → Dołącz kosztorys**.
+Potwierdź uruchomienie w terminalu. Jeśli pominiesz ten krok, skopiuj polecenie `run` z sekcji **Uruchom agenta** i wykonaj je w terminalu. Zostaw okno otwarte.
+Jeśli włączyłeś dostęp do kosztorysów, poczekaj na stan **Dostępny**, otwórz kosztorys i wybierz **Moi agenci → Dołącz kosztorys**.
 Sprawdź nazwę i zapytaj „Które pozycje warto sprawdzić przed wysłaniem oferty?”.
 
 Tylko Ty widzisz profil i rozmowy w Kaldrix. Dostawca AI otrzymuje Twoją wiadomość, instrukcje,
@@ -67,9 +82,16 @@ ostatnie wypowiedzi i dołączone dane. Agent może przeczytać do 50 pierwszych
 Ceny widzi tylko wtedy, gdy masz do nich dostęp i należysz do zespołu firmy. Agent proponuje
 poprawki bez zapisywania zmian w Kaldrix.
 
+## Zadania AI
+
+1. Przy łączeniu komputera zaznacz **Zadania**. Otwórz ikonę agenta i wybierz **Zadania AI**.
+2. Wybierz **Dodaj zadanie** lub **Wybierz z tablicy**. Otwórz zapisaną kartę, kliknij **Zleć agentowi** i wyślij pytanie, np. „Jakich wymiarów jeszcze brakuje?”.
+3. Na liście **Zadania AI** wybierz **Kontynuuj**, aby wrócić do rozmowy. Tylko Ty widzisz rozmowę i etykietę **AI**. Osoba przypisana do zadania pozostaje bez zmian.
+4. Aby przekazać ustalenia zespołowi, wybierz **Otwórz zadanie → Kontynuuj → Wstaw do komentarza**. Sprawdź szkic. Dopiero **Dodaj komentarz** udostępni treść osobom z dostępem do zadania.
+
 <a id="access"></a>
 
-## Gdy Kaldrix odmawia wydania kodu
+## Gdy nie możesz potwierdzić dostępu
 
 1. Przerwij `connect` skrótem Ctrl+C. Uruchom polecenie pod komunikatem o braku dostępu MCP. Jeśli korzystasz z przykładu poniżej, wybierz swój program i zastąp `dach` wartością po `--profile` z aplikacji.
 
@@ -83,8 +105,15 @@ poprawki bez zapisywania zmian w Kaldrix.
    kaldrix-agent-worker setup claude --server https://api.kaldrix.pl/core-service --profile dach --reauthorize
    ```
 
-2. Potwierdź ponowne połączenie. W przeglądarce wybierz właściwe konto i firmę. W Claude Code użyj `/mcp`.
-3. Uruchom ponownie całe polecenie `connect` z aplikacji. Gdy terminal poprosi o kod, wygeneruj nowy.
+2. Potwierdź ponowne połączenie. W przeglądarce wybierz właściwe konto i firmę. W starszym Claude Code użyj `/mcp`.
+3. Uruchom ponownie całe polecenie `connect` z aplikacji. Wpisz nowy kod z terminala w Kaldrix.
+
+## Rozmowy i ważność dostępu
+
+- **Kolejka** pokazuje bieżącą pracę i oczekujące polecenia. Wybierz **Otwórz rozmowę** lub **Nowa rozmowa**.
+- **Więcej → Zakończ rozmowę** zatrzymuje jej polecenia i przenosi ją do **Historia → Archiwum**. **Przywróć** pozwala pisać dalej. Anulowane polecenia pozostają zatrzymane. **Więcej → Usuń rozmowę** trwale usuwa jej wiadomości po potwierdzeniu.
+- W **Komputer** sprawdzisz system i datę wygaśnięcia. Wybierz **Dostęp**, aby zobaczyć zakresy. Nowe połączenia są ważne 30 dni. Jeśli dostęp wygasł lub chcesz zmienić zakres, wybierz **Odłącz komputer**, potem **Połącz komputer**. Wykonaj nowe polecenie `connect`. Polecenie `reload` odczytuje stan, nie odnawia zgody.
+- Odłączenie zachowuje rozmowy. **Edytuj → Usuń agenta** usuwa profil, rozmowy i kolejkę. Przy najbliższym sprawdzeniu działający worker zakończy pracę i spróbuje wyświetlić powiadomienie systemowe. Komunikat zobaczysz też w terminalu. Konto w programie AI i jego osobne połączenie MCP pozostają bez zmian.
 
 ## Ręczne połączenie MCP
 
@@ -113,6 +142,47 @@ claude mcp add --transport http --scope user kaldrix https://api.kaldrix.pl/mcp
 Uruchom `claude`, wpisz `/mcp`, wybierz `kaldrix` i zatwierdź dostęp w przeglądarce.
 Sprawdź ponownie `claude mcp get kaldrix`.
 
+Jeśli serwer ma własną nazwę, ustaw zmienną `KALDRIX_CLAUDE_MCP_NAME` na tę nazwę w terminalu, w którym używasz workera. Sprawdzi tylko ten wpis.
+
+### Wtyczka Kaldrix do Codexa i Claude Code (opcjonalna)
+
+MCP łączy program z Kaldrix. Wtyczka podpowiada AI, jak pracować z projektami i kosztorysami.
+Nadal samodzielnie zatwierdzasz dostęp w przeglądarce. Podczas łączenia z kaldrix.pl wersja 0.1.2
+może zaproponować instalację z [GitHuba](https://github.com/soft-yoo/kaldrix-mcp-plugins).
+
+Jeśli kreator zainstalował wtyczkę, pomiń polecenia. Przy osobnym katalogu Codexa skorzystaj z kreatora.
+Przy ręcznej instalacji wybierz tylko swój program. Jeśli masz już katalog `kaldrix`, sprawdź jego
+źródło przez `codex plugin marketplace list --json` lub `claude plugin marketplace list --json`.
+Nie dodawaj go ponownie. W Claude Code możesz też zachować
+[oficjalny katalog dla Claude](https://github.com/soft-yoo/kaldrix-claude-plugin).
+Jeśli nie rozpoznajesz źródła, przerwij instalację.
+
+**Codex CLI**
+
+```text
+codex plugin marketplace add soft-yoo/kaldrix-mcp-plugins
+codex plugin add kaldrixprod@kaldrix
+codex plugin list --json
+```
+
+**Claude Code**
+
+```text
+claude plugin marketplace add soft-yoo/kaldrix-mcp-plugins
+claude plugin install kaldrixprod@kaldrix
+claude plugin list --json
+```
+
+Na liście odszukaj `kaldrixprod@kaldrix` i rozpocznij nową rozmowę.
+[Jak zaktualizować wtyczkę](https://github.com/soft-yoo/kaldrix-mcp-plugins#jak-zaktualizować-połączenie).
+Aktualizacja workera 0.1.2 i wtyczki z GitHuba to oddzielne czynności.
+
+### Cursor CLI i MCP
+
+Jeśli polecenie `cursor-agent --version` wskazuje obsługiwaną wersję Grok Build, zaloguj się przez `cursor-agent login`.
+Użyj `kaldrix-agent-worker setup cursor --server https://api.kaldrix.pl/core-service` i wykonaj kroki z terminala.
+Ta opcja pomaga dodać MCP do programu. Profil agenta do rozmów w Kaldrix wymaga Codex CLI lub Claude Code.
+
 ## Wznawianie pracy i aktualizacje
 
 W przykładach zastąp `dach` identyfikatorem profilu z aplikacji.
@@ -120,6 +190,7 @@ W przykładach zastąp `dach` identyfikatorem profilu z aplikacji.
 | Chcę | Polecenie |
 | --- | --- |
 | Zobaczyć pomoc | `kaldrix-agent-worker help` |
+| Powtórzyć konfigurację MCP | `kaldrix-agent-worker onboard` |
 | Sprawdzić stan | `kaldrix-agent-worker status --profile dach` |
 | Sprawdzić konfigurację | `kaldrix-agent-worker doctor --profile dach` |
 | Wznowić pracę | `kaldrix-agent-worker run --profile dach` |
