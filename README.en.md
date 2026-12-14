@@ -11,34 +11,43 @@ and that your company has enabled connections in **Settings → Company → MCP 
 
 **Using a version older than 0.1.2?** Press Ctrl+C to stop the worker and run the installation command again.
 
-**Start from your profile.** Install [Codex CLI or Claude Code](#mcp). In [Kaldrix → Agents](https://app.kaldrix.pl/ai),
-select **Connect computer** for your agent. Copy the installation command for your system and paste it into your terminal.
-The installer already knows your program and profile. Answer `yes` for the steps you agree to.
-Approve access to your company in the browser. When a code appears in the terminal, continue at [step 2, item 5](#mcp).
+**Start from your profile.** You need a paid Claude plan (Pro or Max) for Claude Code, or a paid ChatGPT plan
+(Plus, Pro or Business) for Codex CLI. In [Kaldrix → Agents](https://app.kaldrix.pl/ai), select **Connect computer**
+for your agent and copy the installation command. Paste it into your terminal and confirm **Continue? [Y/n]** once.
+The terminal guides you through six steps: it downloads the agent, installs Claude Code or Codex with the vendor’s official
+installer if needed, asks you to sign in, connects MCP with the Kaldrix plugin and opens the approval in your browser.
+You only sign in twice: to your AI program and to Kaldrix. Then the computer connects on its own, without typing a code.
+Finally, choose whether to use autostart.
+If something fails, the terminal shows a command that continues from where it stopped.
 
 **Installation without a profile.** The commands below detect Codex CLI or Claude Code and help you set up MCP.
-Use the `connect` command from the app to pair your profile later. To skip profile and MCP setup, run the downloaded script with
+Use the `connect` command from the app to pair your profile later. To skip profile and MCP setup, add
 `-NoSetup` on Windows or `--no-setup` on macOS and Linux.
-
 
 Paste the **entire command** for your system. The installer verifies the signature on the file list
 and checks the program’s checksum. It installs the worker for your user account without npm, Node.js or Bun.
-To keep your current `PATH`, [download the script](https://github.com/soft-yoo/kaldrix-worker/releases/latest)
-and run it from the download folder with `-NoPath` on Windows or `--no-path` on macOS and Linux.
+To keep your current `PATH`, add `-NoPath` on Windows or `--no-path` on macOS and Linux.
 
 ### Windows · PowerShell
 
 ```powershell
-& { $ErrorActionPreference = "Stop"; $file = Join-Path $env:TEMP ("kaldrix-" + [guid]::NewGuid() + ".ps1"); try { Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/soft-yoo/kaldrix-worker/releases/latest/download/install.ps1" -OutFile $file; powershell.exe -NoProfile -ExecutionPolicy Bypass -File $file; if ($LASTEXITCODE -ne 0) { throw "Kaldrix Worker / PowerShell: $LASTEXITCODE" } } finally { Remove-Item -LiteralPath $file -ErrorAction SilentlyContinue } }
+powershell -ExecutionPolicy ByPass -c "irm https://kaldrix.pl/agent/install.ps1 | iex"
 ```
 
 ### macOS and Linux · Terminal
 
-You need Bash, curl and OpenSSL. If you use fish, enter `bash` first.
+You need Bash, curl and OpenSSL. The install command works in Bash, Zsh and fish. The later `connect`, `setup` and `run` commands copied from Kaldrix use Bash syntax: in fish, run `bash` first.
 
 ```bash
-(file=$(mktemp) || exit 1; trap 'rm -f -- "$file"' EXIT; curl -q -fsSL --proto '=https' --proto-redir '=https' -o "$file" https://github.com/soft-yoo/kaldrix-worker/releases/latest/download/install.sh && bash "$file")
+curl -fsSL https://kaldrix.pl/agent/install.sh | sh
 ```
+
+To pass options, add them after `sh -s --`, for example
+`curl -fsSL https://kaldrix.pl/agent/install.sh | sh -s -- --no-setup`. On Windows use
+`powershell -ExecutionPolicy ByPass -c "& ([scriptblock]::Create((irm https://kaldrix.pl/agent/install.ps1))) -NoSetup"`.
+The short script downloads the signed installer from [Releases](https://github.com/soft-yoo/kaldrix-worker/releases/latest),
+which checks the signature and checksum before it saves the program.
+The installer shows download progress for the program (about 100 MB).
 
 ### After installation
 
@@ -85,7 +94,10 @@ Open a new terminal. Signing in to the desktop app alone isn’t enough.
 
 ## 3. Start your agent
 
-Confirm startup in the terminal. If you skip this step, copy the `run` command under **Start the agent** and run it in your terminal. Leave the window open.
+At the end of setup the terminal asks about autostart. **Y** runs the agent in the background each time you sign in
+(Linux: a systemd user service, macOS: a LaunchAgent, Windows: Task Scheduler). **n** runs it in this window — leave it open.
+You can turn autostart on or off later with `kaldrix-agent-worker autostart on|off --profile …` from **Start the agent**.
+Without autostart, copy the `run` command from there and leave the window open.
 If you allowed estimates, wait for **Online**, open an estimate and select **My agents → Attach estimate**.
 Check the name and ask “Which items should I check before sending this quote?”
 
@@ -104,6 +116,9 @@ The agent can suggest improvements but cannot change data in Kaldrix.
 <a id="access"></a>
 
 ## If you can’t approve access
+
+The command from your profile detects approval given for another company and opens it again — choose the company with your agent profile.
+If that doesn’t help, or you use `connect`:
 
 1. Press Ctrl+C to stop `connect`. Run the command shown below the missing MCP access message. If you use an example below, choose your program and replace `roof` with the value after `--profile` in the app.
 
