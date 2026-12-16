@@ -1,4 +1,4 @@
-# Kaldrix Agent Worker · Beta 1.4.0
+# Kaldrix Agent Worker · Beta 1.6.0
 
 **[Polski · Instrukcja krok po kroku](README.pl.md)** · **[English · Setup guide](README.en.md)** · [Releases](https://github.com/soft-yoo/kaldrix-worker/releases)
 
