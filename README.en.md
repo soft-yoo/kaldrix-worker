@@ -1,6 +1,6 @@
-# Kaldrix OpenAI Worker · Beta
+# Kaldrix OpenAI Worker · Beta 2.1.0
 
-Starting with version 2.0.0, the program is called `kaldrix-openai-worker`. Before you migrate, check that the latest release includes a file with that name for your system.
+[Already using 2.0.0? Follow the upgrade steps.](#upgrade)
 
 [Home](https://github.com/soft-yoo/kaldrix-worker) · [Polski](https://github.com/soft-yoo/kaldrix-worker/blob/main/README.pl.md) · **English** · [Releases](https://github.com/soft-yoo/kaldrix-worker/releases)
 
@@ -11,14 +11,15 @@ and that your company has enabled connections in **Settings → Integrations →
 
 ## 1. Install Kaldrix OpenAI Worker
 
-**Already using the previous worker?** Let any tasks finish. Use the previous worker to disable autostart for each profile with `autostart off --profile UUID`. Stop a terminal session with **Ctrl+C**. The command name has changed, so run the installer from Kaldrix again. In a new terminal, check `kaldrix-openai-worker --version`.
+**Using version 1.x?** Let any tasks finish. Use the previous worker to disable autostart for each profile with `autostart off --profile UUID`. Stop a terminal session with **Ctrl+C**. The command name has changed, so run the installer from Kaldrix again. In a new terminal, check `kaldrix-openai-worker --version`.
 
-**Setup with a subscription.** Choose a ChatGPT plan
-(Plus, Pro or Business) for Codex CLI. In [Kaldrix → Agents](https://app.kaldrix.pl/ai), select **Connect computer**
+Both modes require Codex CLI. The worker starts Codex App Server on your computer to run tasks. Approve access to data via MCP separately in Kaldrix.
+
+**Setup with a subscription.** In [Kaldrix → Agents](https://app.kaldrix.pl/ai), select **Connect computer**
 for your agent and copy the installation command. Paste it into your terminal and confirm **Continue? [Y/n]** once.
 The terminal downloads the agent, installs Codex CLI with the vendor’s official
-installer if needed, asks you to sign in, connects MCP with the Kaldrix plugin and opens the approval in your browser.
-Sign in to your AI program and Kaldrix. Review the computer’s access separately and select **Allow and connect**.
+installer if needed, asks you to sign in and helps you connect MCP. The Kaldrix plugin is optional.
+Sign in to Codex with ChatGPT, then sign in to Kaldrix. Review the computer’s access separately and select **Allow and connect**.
 Finally, choose whether to use autostart.
 If something fails, the terminal shows a command that continues from where it stopped.
 
@@ -72,12 +73,12 @@ If you’re connecting this computer for the first time, select **Connect comput
 
 In your agent profile, open **OpenAI billing**. Your choice changes the next terminal command. It does not change a running session. Use `kaldrix-openai-worker --help` to check which options your version supports.
 
-- **Codex CLI (ChatGPT).** Codex CLI remembers your sign-in. Check it with `codex login status`. To use your plan allowance, sign in to Codex with ChatGPT.
+- **ChatGPT.** Sign in with ChatGPT for this profile in the setup wizard. The worker uses the selected account’s allowance. Each profile has its own sign-in on this computer. Check it with `kaldrix-openai-worker doctor --profile UUID`.
 - **Personal API key.** OpenAI bills API usage separately. Start the worker with `run --openai-api`. This mode does not save sessions in Codex CLI.
 
-**First connection with a key.** Select **Connect computer → Personal API key**. Install Codex CLI to approve MCP access. You can skip ChatGPT sign-in. Run the commands from your profile. Check that both `connect` and `run` include `--openai-api`. In your browser, approve access to the correct company in Kaldrix, then review and approve computer access separately.
+**First connection with a key.** Select **Connect computer → Personal API key**. Install Codex CLI on the computer that will run tasks. Skip ChatGPT sign-in. Run the commands from your profile. Check that both `connect` and `run` include `--openai-api`. In your browser, approve access to the correct company in Kaldrix, then review and approve computer access separately.
 
-**Computer already connected.** Stop your previous session with **Ctrl+C**. If your agent runs in the background, run `autostart off` for this profile. Under **Start**, select **Personal API key**. Copy and run the `run` command with `--openai-api`. Keep the terminal open.
+**Computer already connected.** Stop your previous session with **Ctrl+C**. If your agent runs in the background, run `autostart off` for this profile. Under **Start**, select **Personal API key**. Copy and run the `run` command with `--openai-api`. Keep the terminal open. Automatic startup is available only with ChatGPT sign-in and the default model.
 
 **Where do I enter my key?** Wait for the terminal to ask, paste the key and press **Enter**. The characters stay hidden. Never enter your key in a command, in the app or in a chat. The worker does not send your key to Kaldrix. If there is no saved key or your system credential store is unavailable, `run --openai-api` asks for a key for this session only.
 
@@ -87,26 +88,26 @@ In your agent profile, open **OpenAI billing**. Your choice changes the next ter
 - **Check** — `kaldrix-openai-worker openai status --profile UUID`. Check whether a key is saved without revealing its value.
 - **Remove** — stop the agent and run `kaldrix-openai-worker openai logout --profile UUID`. This removes the local copy. To revoke the key, go to your OpenAI account.
 
-**Which model is running?** Find your OpenAI agent in **Agents** and open its profile. When the computer is online and reports its mode, you’ll see **OpenAI · Codex CLI** or **OpenAI · API**. If you selected a model for this session, its name appears alongside the mode. An offline profile shows only **OpenAI**. To check a connection, use the same mode under **Status and repair**.
+**Which model is running?** Find your OpenAI agent in **Agents** and open its profile. When the computer is online and reports its mode, you’ll see **OpenAI · ChatGPT** or **OpenAI · API**. If you selected a model for this session, its name appears alongside the mode. An offline profile shows only **OpenAI**. To check a connection, use the same mode under **Status and repair**.
 
-**How do I change the model?** Stop your agent and disable automatic startup for this profile. Under **Start → Model for this session**, choose a model from the list and run the new command. Model availability depends on your account. The API default is `gpt-5.4-mini`.
+**How do I change the model?** Under **Start → Model for this session**, select **Choose in terminal**. You can also select the default or use **Last model** if the active agent reported one for this mode. Copy the start command. Stop the agent, disable automatic startup for this profile and run the copied command. If you chose to pick a model in the terminal, Codex shows the current list for your account. The API default is `gpt-5.4-mini`.
 
-In the terminal, add `--choose-model` to `run` to pick from a list, or use `--model ID` with a specific model ID. Use only one of these options. For your own key, keep `--openai-api`, for example `kaldrix-openai-worker run --openai-api --choose-model --profile UUID`. Your choice lasts for one session. Omit `--auto-update` when you use a personal API key or choose a model.
+In either mode, **Choose in terminal** adds `--choose-model` to `run`. The worker gets the model list for your selected mode from Codex App Server. If you know the model ID, you can use `--model ID` instead. For your own key, keep `--openai-api`, for example `kaldrix-openai-worker run --openai-api --choose-model --profile UUID`. Your choice lasts for one session. Omit `--auto-update` when you use a personal API key or choose a model.
 
-**What if something goes wrong?** If OpenAI denies access, check your key and model access. If you hit a limit, check your OpenAI project balance and limits. If MCP access has expired, select [Status and repair](#access) and **Personal API key**. Run the `setup codex --openai-api --reauthorize` command with the address and profile ID from the app. After a lost connection, check whether a change was saved before repeating the request.
+**What if something goes wrong?** If Codex does not recognize `app-server`, update Codex CLI and open a new terminal. If OpenAI denies access, check your key and model access. If you hit a limit, check your OpenAI project balance and limits. If Codex is missing or MCP access has expired, run the [API repair wizard](#access) with `kaldrix-openai-worker repair --openai-api --profile UUID`.
 
 <a id="mcp"></a>
 
 ## 2. Sign in and connect to Kaldrix MCP
 
 Install [Codex CLI](https://developers.openai.com/codex/cli/) and run `codex --version` in a new terminal.
-For a ChatGPT plan, run `codex login`, then `codex login status`.
-With an API key, skip ChatGPT sign-in. Codex CLI handles MCP consent.
+With a ChatGPT plan, sign in with ChatGPT when the profile wizard asks.
+With an API key, skip ChatGPT sign-in. Keep Codex CLI installed after you approve MCP access.
 
 1. In **Settings → Integrations → Agents**, select **Add OpenAI agent**. In the **OpenAI agent profile** form, name your agent and describe how the agent should work. Select **Save and connect computer**, or **Connect computer** for an existing profile.
 2. Select your system and **Already installed**. Copy the full `connect` command with the profile ID into your terminal.
 3. If the [Kaldrix plugin](https://github.com/soft-yoo/kaldrix-mcp-plugins) is missing, you can agree to install it in the terminal. It adds instructions. You can also use MCP without it.
-   - **Codex CLI** may ask for a separate folder if it finds global instructions in `AGENTS.md`. Sign in again there. If device sign-in is enabled on your OpenAI account, you can append `--device-auth` to the command. Only enter the Codex sign-in code on the OpenAI website.
+   - **ChatGPT.** To sign in again, run `kaldrix-openai-worker setup codex --server URL --profile UUID`. Use the server address and profile ID from the app. If your account supports device codes, add `--device-auth`. Enter the code only on the OpenAI website.
 4. If the MCP connection is missing, confirm the server addition. Choose the **same Kaldrix account and company** in your browser and in the app.
 5. If your terminal shows a code, open your profile within 10 minutes in [Kaldrix](https://app.kaldrix.pl/ai) and enter the eight characters from **your own terminal** in **Code from your terminal**. Select **Check code**. Check the program and operating system. If you don’t recognize them, select **Deny**.
 6. For a basic chat, leave just messages and replies enabled. Under **What the agent can read**, select the data you need, for example **Estimates**.
@@ -121,7 +122,7 @@ The new options appear when you connect a computer if both the worker and server
 
 ## 3. Start your agent
 
-At the end of setup the terminal checks the connection, shows commands for the profile and asks about autostart. **Y** runs the agent in the background each time you sign in
+In ChatGPT mode with the default model, the `onboard --profile UUID` wizard checks the connection and asks about autostart on supported systems. **Y** runs the agent in the background each time you sign in
 (Linux: a systemd user service, macOS: a LaunchAgent, Windows: Task Scheduler). **n** runs it in this window — leave it open.
 After stopping the agent, select **Resume agent → Start** in its profile. Under **Run in the background**,
 choose **Enable**, **Check** or **Disable**. Copy the command and run it in your terminal.
@@ -129,6 +130,8 @@ Under **Help and commands → Start**, you can also choose **Run in the backgrou
 Use only one command. With `run`, leave the window open.
 If you allowed estimates, wait for **Online**, open an estimate and select **My agents → Attach estimate**.
 Check the name and ask “Which items should I check before sending this quote?”
+
+**Two simultaneous chats with an API key.** Run `kaldrix-openai-worker run --openai-api --parallel --profile UUID`. While the agent is busy, you can send a first text question in a new chat with memory turned off. The second chat receives only the question, without tools, company data, files or history. Both responses may incur API charges.
 
 Only you can see your chats and send requests to your agent. A company administrator can see basic profile details and block or unblock the agent. Your AI provider receives your message,
 instructions, recent messages, the details you attach and the Kaldrix data the agent reads within your approval.
@@ -144,6 +147,20 @@ You approve deletions, overwrites, restores from history, actions marked **Data 
 and actions that require MCP confirmation, such as changing a service price in a price list.
 Under **Changes to approve**, check what the agent will change and who may receive which data.
 Select **Approve** or **Reject**. You have 10 minutes to decide. Keep your computer on during that time.
+
+## How to compare prices with the market
+
+Check that you have access to prices and that your company and agent profile allow web searches
+without domain or data restrictions. Leave **Search the web** off in a regular chat. Send a message
+without files or a report, such as “Compare our plasterboard price with online prices. Include sources and dates.”
+Read the proposed question. Select **Don’t allow** if it includes company or customer details.
+Select **Allow search** to send one question. If you first select **Allow for the rest of this request**,
+the agent can send further questions without showing them to you first, up to three in total.
+This permission applies only to web searches. Check the units, tax and delivery costs in the reply.
+Approving a search leaves prices unchanged. Using your own API key may incur additional charges.
+
+Use **Search the web** for a separate public question. The agent receives only your current message,
+without chat history, files or Kaldrix records.
 
 ## Private files and history
 
@@ -172,10 +189,14 @@ $env:KALDRIX_BLENDER_PATH = 'C:\Program Files\Blender Foundation\Blender 5.2\ble
 kaldrix-openai-worker run --profile roof
 ```
 
-3. Ask the agent to create a heat pump casing with a fan as a GLB in Blender. Check the proposed name, dimensions, colors and positions. Choose **Run Blender** or **Reject**. Each export requires your approval.
+3. Ask the agent to create a heat pump casing with a fan as a GLB in Blender. Check the proposed name, dimensions, colors and positions. Choose **Run Blender** or **Reject**. If you first select **Allow for the rest of this request**, the agent can create more models in Blender without asking again. The permission ends with this request and applies only to Blender.
 4. Choose **View model** on the GLB to inspect or download it. **Add to library → Save** creates a separate copy in **Graphics → 3D models** for people with access to company graphics. To use it in a project, choose a project, open it and place the model. Deleting the chat leaves the copy in the library.
 
-The worker supports up to 100 boxes, cylinders and ellipsoids. It allows one minute for export and up to 10 MB for the GLB. Look for an attached GLB to confirm that the model exists. If no proposal appears, check the worker version, profile setting and path. These commands set the variable in the current terminal. A background worker needs the variable in its own environment. To disable Blender, turn off the setting and restart the worker without that variable.
+The agent can attach up to four files to one reply. A GLB model and its PNG preview count as two files.
+
+The worker supports up to 100 boxes, cylinders and ellipsoids. It allows one minute for export and up to 10 MiB for the GLB. Look for an attached GLB to confirm that the model exists. If no proposal appears, check the worker version, profile setting and path. These commands set the variable in the current terminal. A background worker needs the variable in its own environment. To disable Blender, turn off the setting and restart the worker without that variable.
+
+**What if the export fails?** Read the tip on the action card in the chat. If the export took over a minute or the file is too large, ask for fewer parts. If Blender won’t start, check the program path and permissions on the connected computer. Restart the agent after changing the path. Approve Blender again for a new request.
 
 ## AI tasks
 
@@ -188,15 +209,36 @@ The worker supports up to 100 boxes, cylinders and ellipsoids. It allows one min
 
 ## How to check and repair the connection
 
+Check notifications, the local Codex process and sign-in status in the agent profile.
+When you use the default ChatGPT model, its name may appear only after the first task
+that uses a model. The worker sends no test prompt. Signing in does not guarantee
+access to a specific model or remaining quota.
+
+If the agent stops responding, open **Help and commands → History → Agent events**.
+You can see up to 30 recent events from the current pairing. Check whether the agent
+picked up a task, is waiting for your approval or is reconnecting. Entries exclude chat
+content, keys and tokens. A network outage can leave gaps in the list.
+
+When Kaldrix supports notifications, the worker opens an encrypted WebSocket connection (WSS)
+to receive only readiness and work signals. If that connection drops, the worker checks the
+queue over HTTPS while it reconnects. If the local Codex process exits, the worker can restart
+it before the next task. It does not replay the interrupted task. Before asking the agent
+to repeat a change, check whether Kaldrix already saved it.
+
+In a regular chat, Kaldrix may show the reply as the agent writes it.
+If the chat lets you clarify the current request, you can add an instruction while the agent works.
+When the agent is using a tool, confirmation may arrive after that step finishes.
+Wait for the final reply. The preview can change or disappear.
+
 1. Open **Help and commands → Status and repair**. You can also find this tab under **Computer**.
 2. Select your billing option and copy the command to the terminal on the paired computer. Use the profile ID from the app in place of `UUID`.
-   - **Codex CLI (ChatGPT)** — `kaldrix-openai-worker doctor --profile UUID`
+   - **ChatGPT** — `kaldrix-openai-worker doctor --profile UUID`
    - **Personal API key** — `kaldrix-openai-worker doctor --openai-api --profile UUID`
 3. Read the result. The command leaves your computer settings unchanged. It sends only the selected mode and a result code to Kaldrix. The app shows when it received the result. Your key and terminal messages stay on your computer.
-   In API mode the check looks for an active autostart service and a readable saved key. It sends no request to OpenAI. Your first message tests access to the model. If you have no saved key, `run --openai-api` prompts for one for this session.
+   In API mode, the check verifies that Codex App Server starts, automatic startup is off and the saved key is readable. The result does not confirm the key’s validity or model access. If you have no saved key, `run --openai-api` prompts for one for this session.
 4. If you see an older result, check the terminal. The worker needs network access and a valid pairing to report the result. Restore your network connection or pair the computer again if access has expired.
-5. Follow the step shown in the app. To renew MCP access, use the `setup codex` command with `--reauthorize`. For an API key, keep `--openai-api` too. Select the same account and company in your browser as in Kaldrix.
-6. Run `doctor` again. If needed, select **Check again** to refresh the result in the app. Once the check passes, select **Start** and use the same billing option.
+5. If the problem persists, run `kaldrix-openai-worker repair --profile UUID` in your terminal. For an API key, use `kaldrix-openai-worker repair --openai-api --profile UUID`. The worker repeats the check and asks before installing Codex, signing in with ChatGPT or renewing MCP access. API mode skips ChatGPT sign-in. The worker leaves your key and automatic startup settings unchanged. In your browser, select the same account and company as in Kaldrix.
+6. After a repair, the worker checks the connection and sends the result to Kaldrix. If you changed settings manually, run `doctor` again. If needed, select **Check again** in the app. Once the check passes, select **Start** and use the same billing option.
 
 If the profile requires a switch to OpenAI, disconnect the previous computer under **Computer**. Edit the profile, select **Switch to OpenAI**, save and pair the computer again.
 
@@ -215,13 +257,24 @@ kaldrix-openai-worker mcp repair --provider codex --server https://api.kaldrix.p
 - **Queue** shows current work and waiting requests. Choose **Open chat** or **New chat**.
 - **More → End chat** stops its requests and moves the chat to **History → Archive**. Select **Restore** to continue. Canceled requests stay canceled. **More → Delete chat** permanently removes the messages after confirmation.
 - Open **Computer** to check the operating system and expiry date. Select **Access** to review permissions. New connections last 30 days. When access expires or you want to change permissions, choose **Disconnect computer**, then **Connect computer**. Run the new `connect` command. The `status` command checks the current status without renewing access.
-- Disconnecting keeps your chats. In your own profile, select **Delete agent** to remove the profile, chats and queue. At its next check the running worker stops and attempts a desktop notification. You also see a terminal message.
+- Disconnecting keeps your chats, local history and ChatGPT sign-in. In your own profile, select **Delete agent** to remove the profile, chats and queue. At its next check the running worker stops and attempts a desktop notification. You also see a terminal message.
+
+### Remove an agent from this computer and Kaldrix
+
+This permanently deletes the agent, chats and queue. It also removes local settings and the marked Codex App Server folder for this profile, including local history and ChatGPT sign-in. The shared program, your personal Codex folder, unmarked folders and other profiles stay on the computer.
+
+1. On the paired computer, stop the session with Ctrl+C. For a background session, use `kaldrix-openai-worker autostart off --profile UUID`. Replace `UUID` with the profile ID.
+2. As the owner, choose **Profile → Agent status → Uninstall → Generate code**. The code is valid for 10 minutes.
+3. Run `kaldrix-openai-worker uninstall --profile UUID`. If `help` does not list this command, update the program.
+4. Paste the entire code into the hidden prompt. **Keep the code out of the command.** Check the profile and confirm removal. Pressing Enter at the confirmation prompt cancels the operation.
 
 ### Codex CLI history
 
+When you upgrade from 2.0.0, existing copies stay on your computer. To save new sessions, turn history on again for your chosen profile.
+
 Chats with memory turned off require worker 1.9.0 or later. Restart the profile after updating. Kaldrix keeps the messages in that chat and the worker skips saving a Codex CLI session.
 
-By default, the worker doesn’t save sessions for `codex resume`. Copies can contain company data and earlier messages.
+Codex CLI history is available only in ChatGPT mode. By default, the worker doesn’t save sessions for `codex resume`. Copies can contain company data and earlier messages.
 Deleting a chat in Kaldrix leaves the copy on the computer.
 
 1. Check that `kaldrix-openai-worker --help` lists `history` and `codex resume --help` shows `--all` and `--include-non-interactive`.
@@ -285,6 +338,16 @@ The worker and the GitHub plugin are updated separately.
 
 ## Resuming work and updating
 
+Run `kaldrix-openai-worker` without arguments for a quick start in the terminal.
+In Kaldrix, open **Agents** and select your profile. Replace `UUID` with the ID
+after `/ai/profiles/` in the page address.
+Under **More**, run `kaldrix-openai-worker help` for the full list.
+If your version lists `help [command]`, use `kaldrix-openai-worker help run`
+or `kaldrix-openai-worker run --help` to see examples.
+Likewise, `kaldrix-openai-worker uninstall --help` explains what would be removed.
+Viewing help makes no changes. If help lists `start`, you can use it in place
+of `run` with the same options.
+
 Replace `roof` with the profile ID from the app.
 
 | Action | Command |
@@ -295,18 +358,34 @@ Replace `roof` with the profile ID from the app.
 | Open the terminal dashboard | `kaldrix-openai-worker dashboard --profile roof` |
 | Check whether Codex saves sessions | `kaldrix-openai-worker history status --profile roof` |
 | Check setup | `kaldrix-openai-worker doctor --profile roof` |
+| Repair a connection | `kaldrix-openai-worker repair --profile roof` or `kaldrix-openai-worker repair --openai-api --profile roof` |
 | Resume work | `kaldrix-openai-worker run --profile roof` |
 | Check autostart | `kaldrix-openai-worker autostart status --profile roof` |
 | Check the installed version | `kaldrix-openai-worker --version` |
 | Check for updates | `kaldrix-openai-worker update check` |
 | Download a verified installer | `kaldrix-openai-worker update` |
 | Disconnect the computer | `kaldrix-openai-worker disconnect --profile roof` |
+| Remove one agent from this computer and Kaldrix | `kaldrix-openai-worker uninstall --profile UUID` |
 
-If you see the dashboard control bar, use **Tab** to switch between **Status**, **Access** and **Help**.
-**D** checks sign-in, MCP and the optional plugin. **R** refreshes the data and **Q** closes only the dashboard.
+If you see the dashboard control bar, use **Tab** to switch between **Status**, **Access**, **Help** and **Model**.
+Check the last characters of your Kaldrix account and company IDs under **Status** when available. Press **M** to see how to choose a model.
+**D** checks ChatGPT sign-in, MCP and the optional plugin. During an active API session it checks that Codex App Server starts without reading your key. **R** refreshes the data and **Q** closes only the dashboard.
 
 Each profile can connect to one computer. Closing the terminal stops the agent running in that window.
 To revoke access, select **Computer → Access → Disconnect computer** in Kaldrix, even if your computer is offline.
+
+<a id="upgrade"></a>
+
+### Upgrade from 2.0.0
+
+Keep the computer paired with Kaldrix. Replace `UUID` with the ID from the command in your agent profile.
+
+1. Run `kaldrix-openai-worker update check`. Let tasks finish. Stop each profile with **Ctrl+C** or, for a background agent, `kaldrix-openai-worker autostart off --profile UUID`.
+2. Run `kaldrix-openai-worker update`, follow the installation command it prints and check `kaldrix-openai-worker --version`.
+
+**ChatGPT** — Codex App Server uses a separate sign-in for each profile. Run `kaldrix-openai-worker repair --profile UUID` and sign in through your browser. Then use `kaldrix-openai-worker run --profile UUID` or, with the default model, `kaldrix-openai-worker autostart on --profile UUID`.
+
+**API key** — skip ChatGPT sign-in. Run `kaldrix-openai-worker run --openai-api --profile UUID` and leave your terminal open.
 
 <a id="worker-restart"></a>
 
