@@ -1,4 +1,6 @@
-# Kaldrix Agent Worker · Beta
+# Kaldrix OpenAI Worker · Beta
+
+Od wersji 2.0.0 program nazywa się `kaldrix-openai-worker`. Przed zmianą programu sprawdź, czy najnowsze wydanie zawiera plik o tej nazwie dla Twojego systemu.
 
 [Start](https://github.com/soft-yoo/kaldrix-worker) · **Polski** · [English](https://github.com/soft-yoo/kaldrix-worker/blob/main/README.en.md) · [Wydania](https://github.com/soft-yoo/kaldrix-worker/releases)
 
@@ -7,20 +9,20 @@ i czy firma włączyła połączenia w **Ustawienia → Integracje → Serwer MC
 
 [Połącz MCP](https://kaldrix.pl/pomoc/mcp-quick-start) · [Dodaj agenta krok po kroku](https://kaldrix.pl/pomoc/local-agent)
 
-## 1. Zainstaluj Kaldrix Agent Worker
+## 1. Zainstaluj Kaldrix OpenAI Worker
 
-**Masz wersję starszą niż 0.1.2?** Zatrzymaj program skrótem Ctrl+C i ponownie uruchom polecenie instalacji.
+**Masz poprzedni program?** Poczekaj na zakończenie pracy. W poprzednim programie wyłącz autostart dla każdego profilu przez `autostart off --profile UUID`. Sesję w terminalu zatrzymaj przez **Ctrl+C**. Zmieniła się nazwa polecenia, więc ponownie uruchom instalator z Kaldrix. W nowym terminalu sprawdź `kaldrix-openai-worker --version`.
 
-**Najprościej z profilu.** Potrzebujesz płatnego planu Claude (Pro lub Max) dla Claude Code albo ChatGPT
+**Instalacja z abonamentem.** Wybierz plan ChatGPT
 (Plus, Pro lub Business) dla Codex CLI. W [Kaldrix → Agenci](https://app.kaldrix.pl/ai) wybierz **Połącz komputer**
 przy swoim agencie i skopiuj polecenie instalacji. Wklej je do terminala i raz potwierdź **Kontynuować? [T/n]**.
-Terminal prowadzi przez sześć kroków: pobiera agenta, w razie potrzeby instaluje Claude Code lub Codex oficjalnym
+Terminal pobiera agenta, w razie potrzeby instaluje Codex CLI oficjalnym
 instalatorem producenta, prosi o logowanie, łączy MCP z wtyczką Kaldrix i otwiera zgodę w przeglądarce.
 Zaloguj się do programu AI i do Kaldrix. Osobno sprawdź dostęp komputera i wybierz **Zezwól i połącz**.
 Na koniec zdecyduj o autostarcie.
 Gdy coś się nie uda, terminal poda polecenie, które dokończy pracę od tego miejsca.
 
-**Instalacja bez profilu.** Poniższe polecenia sprawdzą, czy masz Codex CLI lub Claude Code,
+**Instalacja bez profilu.** Poniższe polecenia sprawdzą, czy masz Codex CLI,
 i pomogą skonfigurować MCP. Profil połączysz później poleceniem `connect` z aplikacji.
 Żeby pominąć konfigurację profilu i MCP, dopisz opcję `-NoSetup` na Windowsie lub `--no-setup` na macOS i Linuksie.
 
@@ -51,39 +53,60 @@ Podczas pobierania programu (ok. 100 MB) widzisz postęp.
 
 ### Po instalacji
 
-**Otwórz nowy terminal** i wpisz `kaldrix-agent-worker --version`. Jeśli terminal nie rozpoznaje
+**Otwórz nowy terminal** i wpisz `kaldrix-openai-worker --version`. Jeśli terminal nie rozpoznaje
 polecenia, użyj pełnej ścieżki z aplikacji lub polecenia ustawiającego `PATH` z instalatora.
 Jeśli komputer jest już połączony, [wznów pracę na tym samym profilu](#worker-restart).
 
 ### Co się stanie, gdy ponownie wkleję polecenie?
 
-Od wersji 0.1.3 tym samym poleceniem możesz zainstalować lub zaktualizować program.
-Instalator 0.1.2 może ponownie wyświetlić `installed` i zastąpić plik w tym samym folderze.
+To samo polecenie służy do instalacji i aktualizacji Kaldrix OpenAI Worker.
 
 - **`already up to date`** oznacza, że masz już tę wersję. Instalator pomija pobieranie programu. Możesz dokończyć konfigurację.
-- **`Update Kaldrix Agent Worker from … to …?`** pokazuje obie wersje. Poczekaj na zakończenie zadań i zatrzymaj program. Wpisz `y`, aby go zaktualizować, lub naciśnij Enter, żeby zachować obecną wersję.
+- **`Update Kaldrix OpenAI Worker from … to …?`** pokazuje obie wersje. Poczekaj na zakończenie zadań i zatrzymaj program. Wpisz `y`, aby go zaktualizować, lub naciśnij Enter, żeby zachować obecną wersję.
 - **`Replace the existing worker`** oznacza, że instalator nie rozpoznał pliku. Jeśli masz wątpliwości, naciśnij Enter.
 
 Aktualizacja zachowuje profile. [Wznów każdego agenta osobno](#worker-restart), żeby używał nowej wersji.
 Jeśli dopiero łączysz komputer, wybierz **Połącz komputer → Mam już program** i wklej polecenie `connect` z profilu.
 
+### Jak użyć własnego klucza OpenAI i wybrać model?
+
+W profilu agenta otwórz **Rozliczenie OpenAI**. Wybór zmienia następne polecenie w terminalu. Trwająca sesja zachowuje swoje ustawienia. Wpisz `kaldrix-openai-worker --help`, żeby sprawdzić, które opcje obsługuje Twoja wersja.
+
+- **Codex CLI (ChatGPT).** Codex CLI pamięta logowanie. Sprawdź je przez `codex login status`. Żeby korzystać z limitów abonamentu, w Codexie zaloguj się przez ChatGPT.
+- **Własny klucz API.** OpenAI nalicza opłaty osobno za użycie API. Do uruchomienia służy `run --openai-api`. Ten tryb nie zapisuje sesji w Codex CLI.
+
+**Pierwsze połączenie z kluczem.** Wybierz **Połącz komputer → Własny klucz API**. Zainstaluj Codex CLI do zatwierdzenia dostępu MCP. Logowanie do ChatGPT jest zbędne. Wykonaj polecenia z profilu. Przy `connect` i `run` sprawdź obecność `--openai-api`. W przeglądarce zatwierdź dostęp do właściwej firmy w Kaldrix i osobno dostęp komputera.
+
+**Komputer już połączony.** Zatrzymaj poprzednią sesję skrótem **Ctrl+C**. Jeśli agent działa w tle, wykonaj dla tego profilu polecenie `autostart off`. W sekcji **Uruchom** wybierz **Własny klucz API**. Skopiuj i wykonaj polecenie `run` z opcją `--openai-api`. Zostaw terminal otwarty.
+
+**Gdzie wpisać klucz?** Tylko na prośbę terminala. Wklej klucz i naciśnij **Enter**. Znaki będą ukryte. Nie wpisuj klucza w poleceniu, w aplikacji ani w rozmowie. Worker nie wysyła klucza do Kaldrix. Jeśli nie ma zapisanego klucza lub systemowy magazyn haseł jest niedostępny, `run --openai-api` poprosi o klucz tylko na czas tej sesji.
+
+**Jak zapamiętać klucz?** W sekcji **Klucz na tym komputerze** wybierz czynność i wykonaj wyświetlone polecenie w terminalu. W przykładach zastąp `UUID` identyfikatorem profilu z aplikacji.
+
+- **Zapisz** — `kaldrix-openai-worker openai login --profile UUID`. Worker zapisze klucz w systemowym magazynie haseł dla połączonego profilu Codexa na tym urządzeniu. Kolejne uruchomienia z `--openai-api` użyją zapisanego klucza.
+- **Sprawdź** — `kaldrix-openai-worker openai status --profile UUID`. Sprawdzisz, czy klucz jest zapisany, bez wyświetlania jego treści.
+- **Usuń** — zatrzymaj agenta i wykonaj `kaldrix-openai-worker openai logout --profile UUID`. Usuniesz lokalną kopię. Aby unieważnić klucz, wejdź na konto OpenAI.
+
+**Który model teraz działa?** Na liście **Agenci** znajdź agenta OpenAI i otwórz profil. Gdy komputer jest online i zgłasza tryb pracy, zobaczysz **OpenAI · Codex CLI** lub **OpenAI · API**. Jeśli wybierzesz model na tę sesję, obok trybu pojawi się jego nazwa. Gdy komputer jest offline, zobaczysz tylko **OpenAI**. Aby sprawdzić połączenie, w zakładce **Stan i naprawa** wybierz ten sam tryb.
+
+**Jak zmienić model?** Zatrzymaj agenta i wyłącz autostart dla tego profilu. W sekcji **Uruchom → Model na tę sesję** wybierz model z listy i wykonaj nowe polecenie. Dostęp do modelu zależy od konta. Domyślny model dla klucza API to `gpt-5.4-mini`.
+
+W terminalu dopisz do `run` opcję `--choose-model`, aby wybrać model z listy, albo `--model ID`, podając jego identyfikator. Użyj jednej z tych opcji. Dla własnego klucza zachowaj `--openai-api`, np. `kaldrix-openai-worker run --openai-api --choose-model --profile UUID`. Wybór działa tylko w tej sesji. Przy własnym kluczu lub wyborze modelu pomiń `--auto-update`.
+
+**Co zrobić w razie błędu?** Jeśli OpenAI odmawia dostępu, sprawdź klucz i dostęp do modelu. Przy komunikacie o limicie sprawdź saldo i limity projektu OpenAI. Jeśli wygasła zgoda MCP, wybierz [Stan i naprawa](#access) i **Własny klucz API**. Uruchom polecenie `setup codex --openai-api --reauthorize` z adresem i identyfikatorem profilu z aplikacji. Po utracie połączenia sprawdź, czy zmiana została zapisana, zanim ponowisz zlecenie.
+
 <a id="mcp"></a>
 
 ## 2. Zaloguj się i połącz z MCP Kaldrix
 
-Wybierz **jeden** program z tabeli. Kliknij jego nazwę i zainstaluj go zgodnie z instrukcją.
-Otwórz nowy terminal. Samo logowanie do aplikacji na pulpicie nie wystarczy.
+Zainstaluj [Codex CLI](https://developers.openai.com/codex/cli/) i w nowym terminalu sprawdź `codex --version`.
+Dla abonamentu ChatGPT uruchom `codex login`, a potem `codex login status`.
+Jeśli korzystasz z klucza API, pomiń logowanie do ChatGPT. Codex CLI obsłuży zgodę MCP.
 
-| Program i instalacja | Sprawdź wersję | Zaloguj się | Sprawdź logowanie |
-| --- | --- | --- | --- |
-| [Codex CLI](https://developers.openai.com/codex/cli/) | `codex --version` | `codex login` | `codex login status` |
-| [Claude Code](https://code.claude.com/docs/en/setup) | `claude --version` | `claude auth login` | `claude auth status` |
-
-1. W **Ustawienia → Integracje → Agenci** wybierz **Dodaj agenta** lub **+** na telefonie. Wpisz imię, wybierz program i opisz sposób pracy. Wybierz **Zapisz i połącz komputer** lub przy istniejącym profilu **Połącz komputer**.
-2. Wybierz swój system i **Mam już program**. Skopiuj do terminala całe polecenie `connect`. Zawiera pełną ścieżkę, identyfikator profilu i opcję `--provider codex` lub `--provider claude`.
-3. Zaloguj się do programu AI. Jeśli brakuje [wtyczki Kaldrix](https://github.com/soft-yoo/kaldrix-mcp-plugins), możesz zgodzić się na instalację w terminalu. Wtyczka dodaje instrukcje. Połączenie MCP działa także bez niej.
+1. W **Ustawienia → Integracje → Agenci** wybierz **Dodaj agenta OpenAI**. W formularzu **Profil agenta OpenAI** wpisz imię i opisz sposób pracy. Wybierz **Zapisz i połącz komputer** lub przy istniejącym profilu **Połącz komputer**.
+2. Wybierz swój system i **Mam już program**. Skopiuj do terminala całe polecenie `connect` z identyfikatorem profilu.
+3. Jeśli brakuje [wtyczki Kaldrix](https://github.com/soft-yoo/kaldrix-mcp-plugins), możesz zgodzić się na instalację w terminalu. Wtyczka dodaje instrukcje. Połączenie MCP działa także bez niej.
    - **Codex CLI** może poprosić o osobny katalog, jeśli masz globalne instrukcje w `AGENTS.md`. Zaloguj się w tym katalogu. Gdy na koncie OpenAI jest włączone logowanie kodem urządzenia, możesz dopisać `--device-auth` do polecenia. Kod logowania Codexa wpisz tylko na stronie OpenAI.
-   - **Claude Code** może rozpocząć logowanie do MCP z terminala. Jeśli masz starszą wersję, uruchom w drugim terminalu `claude`, wpisz `/mcp`, wybierz wskazany serwer i wróć do pierwszego okna.
 4. Jeśli brakuje połączenia MCP, potwierdź dodanie serwera. W przeglądarce wybierz **to samo konto Kaldrix i tę samą firmę**, co w aplikacji.
 5. Jeśli terminal wyświetli kod, w ciągu 10 minut wpisz ośmioznakowy **kod z własnego terminala** w polu **Kod z terminala** przy profilu w [Kaldrix](https://app.kaldrix.pl/ai). Wybierz **Sprawdź kod**. Sprawdź program i system komputera. Jeśli ich nie rozpoznajesz, wybierz **Odmów**.
 6. Do rozmowy wystarczą wiadomości i odpowiedzi. W **Co agent może sprawdzać** zaznacz potrzebne dane, np. **Kosztorysy**.
@@ -92,7 +115,7 @@ Otwórz nowy terminal. Samo logowanie do aplikacji na pulpicie nie wystarczy.
 
 Nowe opcje zobaczysz przy łączeniu, jeśli obsługują je program na komputerze i serwer. Sama aktualizacja nie rozszerza dostępu. Aby zmienić uprawnienia, połącz komputer ponownie. Przy wcześniejszej zgodzie nadal zatwierdzasz każdą zmianę w rozmowie.
 
-**Starszy sposób łączenia.** Wybierz **Połącz ręcznie**. Od wersji 0.1.2 użyj polecenia z `--manual`. W starszej pomiń tę opcję. Dopiero gdy terminal poprosi o kod, wygeneruj go w aplikacji i wklej w terminalu. Przy takim połączeniu każda zmiana wymaga zatwierdzenia. Nie da się przyznać uprawnień do usuwania ani do przywracania z historii. [Brak dostępu do MCP?](#access)
+**Starszy sposób łączenia.** Wybierz **Połącz ręcznie**. Użyj polecenia z `--manual`. Dopiero gdy terminal poprosi o kod, wygeneruj go w aplikacji i wklej w terminalu. Przy takim połączeniu każda zmiana wymaga zatwierdzenia. Nie da się przyznać uprawnień do usuwania ani do przywracania z historii. [Brak dostępu do MCP?](#access)
 
 <a id="run"></a>
 
@@ -139,14 +162,14 @@ W powiększonym czacie po lewej znajdziesz historię. Na telefonie wybierz **His
 
 ```bash
 export KALDRIX_BLENDER_PATH=/usr/bin/blender
-kaldrix-agent-worker run --profile dach
+kaldrix-openai-worker run --profile dach
 ```
 
 **Windows PowerShell**
 
 ```powershell
 $env:KALDRIX_BLENDER_PATH = 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe'
-kaldrix-agent-worker run --profile dach
+kaldrix-openai-worker run --profile dach
 ```
 
 3. Napisz „Zaprojektuj obudowę pompy ciepła o wymiarach 1 × 0,9 × 0,4 m z jednym wentylatorem. Utwórz model GLB w Blenderze”. Sprawdź nazwę, wymiary, kolory i położenie brył. Wybierz **Uruchom Blender** albo **Odrzuć**. Każdy model wymaga nowej zgody.
@@ -163,65 +186,35 @@ Agent tworzy model z maksymalnie 100 prostopadłościanów, walców i elipsoid. 
 
 <a id="access"></a>
 
-## Jak sprawdzić i naprawić MCP
+## Jak sprawdzić i naprawić połączenie?
 
-Sprawdź, czy `kaldrix-agent-worker --help` pokazuje `mcp check` i `mcp repair`.
-Pierwsze polecenie sprawdza program, logowanie, MCP na komputerze i opcjonalną wtyczkę. Niczego nie zmienia.
-Drugie proponuje potrzebne kroki i ponawia sprawdzenie. Każdą zmianę zatwierdzasz w terminalu.
+1. Otwórz **Pomoc i polecenia → Stan i naprawa**. Tę zakładkę znajdziesz też w sekcji **Komputer**.
+2. Wybierz rozliczenie i skopiuj polecenie do terminala na połączonym komputerze. Zachowaj identyfikator profilu z aplikacji w miejscu `UUID`.
+   - **Codex CLI (ChatGPT)** — `kaldrix-openai-worker doctor --profile UUID`
+   - **Własny klucz API** — `kaldrix-openai-worker doctor --openai-api --profile UUID`
+3. Przeczytaj wynik. Polecenie nie zmienia ustawień komputera. Wysyła do Kaldrix tylko wybrany tryb i kod wyniku. Kaldrix pokazuje czas sprawdzenia. Klucz i treść komunikatów z terminala pozostają na komputerze.
+   W trybie API polecenie sprawdza, czy autostart jest wyłączony i czy można odczytać zapisany klucz. Nie wysyła żądania do OpenAI. Dostęp do modelu sprawdzisz przy pierwszej wiadomości. Jeśli nie zapisujesz klucza, `run --openai-api` poprosi o niego na czas sesji.
+4. Jeśli widzisz starszy wynik, sprawdź komunikat w terminalu. Bez sieci lub ważnego połączenia profilu program nie przekaże wyniku. Przywróć sieć lub połącz komputer ponownie, jeśli dostęp wygasł.
+5. Wykonaj krok wskazany w aplikacji. Jeśli trzeba odnowić zgodę MCP, użyj polecenia `setup codex` z opcją `--reauthorize`. Dla klucza zachowaj też `--openai-api`. W przeglądarce wybierz to samo konto i firmę co w Kaldrix.
+6. Powtórz sprawdzenie poleceniem `doctor`. W razie potrzeby odśwież wynik w aplikacji przez **Sprawdź ponownie**. Po udanej kontroli wybierz **Uruchom** i użyj tego samego rozliczenia.
 
-**Pracujesz bezpośrednio w terminalu.** W **Serwer MCP → Połączenie** wybierz Codex lub Claude Code
-i **Sprawdź i napraw MCP**. Przykład dla Codex CLI na kaldrix.pl pomija profil agenta.
-Dla Claude Code w obu poleceniach zastąp `--provider codex` przez `--provider claude`.
+Jeśli profil wymaga przejścia na OpenAI, w sekcji **Komputer** odłącz poprzedni komputer. W edycji profilu wybierz **Przejdź na OpenAI**, zapisz i ponownie połącz komputer.
+
+**Przy pierwszym parowaniu** przerwij oczekujące `connect` przez Ctrl+C. Odnów zgodę poleceniem `setup codex` z terminala, ponów `connect` i wpisz w Kaldrix nowy kod.
+
+**Bez profilu agenta** sprawdź MCP w Codex CLI i w razie potrzeby uruchom kreator naprawy. Przykład dla kaldrix.pl
 
 ```text
-kaldrix-agent-worker mcp check --provider codex --server https://api.kaldrix.pl/core-service
-kaldrix-agent-worker mcp repair --provider codex --server https://api.kaldrix.pl/core-service
+kaldrix-openai-worker mcp check --provider codex --server https://api.kaldrix.pl/core-service
+kaldrix-openai-worker mcp repair --provider codex --server https://api.kaldrix.pl/core-service
 ```
-
-W razie potrzeby program zaproponuje instalację Codex CLI lub Claude Code, logowanie i zgodę w przeglądarce.
-Na kaldrix.pl możesz też zainstalować lub zaktualizować wtyczkę. Możesz pominąć ten krok bez utraty dostępu.
-
-Bez profilu sprawdzenie nie potwierdzi dostępu do firmy. Jeśli program łączy się z inną firmą lub zgoda
-wygasła, potwierdź ponowne logowanie w kreatorze, nawet gdy na komputerze wszystko działa. Po naprawie
-otwórz nową rozmowę w programie AI i zapytaj, z którą firmą w Kaldrix ma połączenie.
-
-**Komputer jest już połączony z agentem.** Jeśli `run`, `status` lub `doctor` prosi o połączenie z MCP,
-zachowaj ważne połączenie komputera. Aktualizacja programu nie odnawia zgody MCP.
-
-1. W **Agenci** wybierz **Wznów agenta → Napraw MCP**. Gdy agent działa, wybierz **Komputer → MCP i wtyczka**.
-2. Wybierz system i **Sprawdź MCP**. Wykonaj polecenie z aplikacji. Zachowaj program, adres i `--profile`.
-   Dzięki temu program sprawdzi także dostęp profilu w Kaldrix.
-3. Gdy potrzebna jest zmiana, wybierz **Kreator naprawy** i wykonaj polecenie z `mcp repair`.
-   W wersji 1.7.0 wybierz **Ręcznie** i użyj `setup` z `--reauthorize`, aby odnowić zgodę.
-   W przeglądarce wybierz konto i firmę z profilu. Zatwierdź potrzebne uprawnienia.
-4. Gdy wrócisz do Kaldrix, aplikacja ponownie sprawdzi zgodę dla tego programu w Twojej firmie.
-   Możesz też wybrać **Sprawdź ponownie**. Jeśli nadal brakuje dostępu, sprawdź członkostwo w firmie,
-   moduł AI i **Serwer MCP → Połączenie**. Po naprawie [uruchom zatrzymanego agenta](#run).
-
-**Dopiero łączysz komputer.** Jeśli kreator ponownie otworzy okno zgody, wybierz firmę z profilem agenta.
-Gdy `connect` nadal czeka na zgodę, wykonaj poniższe kroki.
-
-1. Przerwij `connect` skrótem Ctrl+C. Uruchom polecenie pod komunikatem o braku dostępu MCP. Jeśli korzystasz z przykładu poniżej, wybierz swój program i zastąp `dach` wartością po `--profile` z aplikacji.
-
-   **Codex CLI**
-   ```text
-   kaldrix-agent-worker setup codex --server https://api.kaldrix.pl/core-service --profile dach --reauthorize
-   ```
-
-   **Claude Code**
-   ```text
-   kaldrix-agent-worker setup claude --server https://api.kaldrix.pl/core-service --profile dach --reauthorize
-   ```
-
-2. Potwierdź ponowne połączenie. W przeglądarce wybierz właściwe konto i firmę. W starszym Claude Code użyj `/mcp`.
-3. Uruchom ponownie całe polecenie `connect` z aplikacji. Wpisz nowy kod z terminala w Kaldrix.
 
 ## Rozmowy i ważność dostępu
 
 - W profilu wybierz **Aktywność agenta → Historia**, aby wrócić do rozmowy. **Serwer MCP → Historia** pokazuje zapisane operacje, a **Dostępne działania** w profilu pokazują, co agent może zrobić.
 - **Kolejka** pokazuje bieżącą pracę i oczekujące polecenia. Wybierz **Otwórz rozmowę** lub **Nowa rozmowa**.
 - **Więcej → Zakończ rozmowę** zatrzymuje jej polecenia i przenosi ją do **Historia → Archiwum**. **Przywróć** pozwala pisać dalej. Anulowane polecenia pozostają zatrzymane. **Więcej → Usuń rozmowę** trwale usuwa jej wiadomości po potwierdzeniu.
-- W **Komputer** sprawdzisz system i datę wygaśnięcia. Wybierz **Dostęp**, aby zobaczyć zakresy. Nowe połączenia są ważne 30 dni. Jeśli dostęp wygasł lub chcesz zmienić zakres, wybierz **Odłącz komputer**, potem **Połącz komputer**. Wykonaj nowe polecenie `connect`. Polecenie `reload` odczytuje stan, nie odnawia zgody.
+- W **Komputer** sprawdzisz system i datę wygaśnięcia. Wybierz **Dostęp**, aby zobaczyć zakresy. Nowe połączenia są ważne 30 dni. Jeśli dostęp wygasł lub chcesz zmienić zakres, wybierz **Odłącz komputer**, potem **Połącz komputer**. Wykonaj nowe polecenie `connect`. Polecenie `status` odczytuje stan, nie odnawia zgody.
 - Odłączenie zachowuje rozmowy. W szczegółach własnego profilu wybierz **Usuń agenta**, aby usunąć profil, rozmowy i kolejkę. Przy najbliższym sprawdzeniu działający worker zakończy pracę i spróbuje wyświetlić powiadomienie systemowe. Komunikat zobaczysz też w terminalu.
 
 ### Historia w Codex CLI
@@ -231,7 +224,7 @@ Rozmowa bez pamięci wymaga workera od wersji 1.9.0. Po aktualizacji uruchom pro
 Domyślnie worker nie zapisuje sesji do `codex resume`. Kopie mogą zawierać dane firmy i wcześniejsze wiadomości.
 Usunięcie rozmowy w Kaldrix nie usuwa kopii na komputerze.
 
-1. Sprawdź, czy `kaldrix-agent-worker --help` wymienia `history`, a `codex resume --help` pokazuje `--all` i `--include-non-interactive`.
+1. Sprawdź, czy `kaldrix-openai-worker --help` wymienia `history`, a `codex resume --help` pokazuje `--all` i `--include-non-interactive`.
 2. W aktywnym profilu Codexa wybierz **Pomoc i polecenia → Historia w Codex CLI**. Wykonaj polecenie z `history on` i potwierdź w terminalu. Ustawienie sprawdzisz przez `history status`.
 3. Wyślij nową wiadomość w Kaldrix. Zapis działa też w istniejących rozmowach, bez restartu. Pomija rozmowy bez pamięci, rutyny i szkice wycen.
 4. Wykonaj `history open` dla tego profilu. Każde polecenie ma osobną sesję. Lista obejmuje też inne sesje z tego samego katalogu Codexa. Wznowienie w Codexie działa poza Kaldrix i może mieć inne uprawnienia.
@@ -254,20 +247,7 @@ codex mcp add kaldrix --url https://api.kaldrix.pl/mcp
 Jeśli nie pojawi się okno logowania, wpisz `codex mcp login kaldrix`. Potwierdź dostęp w przeglądarce.
 Sprawdź połączenie przez `codex mcp list`.
 
-### [Claude Code](https://code.claude.com/docs/en/mcp)
-
-Sprawdź `claude mcp get kaldrix`. Jeśli brakuje serwera, dodaj go.
-
-```text
-claude mcp add --transport http --scope user kaldrix https://api.kaldrix.pl/mcp
-```
-
-Uruchom `claude`, wpisz `/mcp`, wybierz `kaldrix` i zatwierdź dostęp w przeglądarce.
-Sprawdź ponownie `claude mcp get kaldrix`.
-
-Jeśli serwer ma własną nazwę, ustaw zmienną `KALDRIX_CLAUDE_MCP_NAME` na tę nazwę w terminalu, w którym używasz workera. Sprawdzi tylko ten wpis.
-
-### Wtyczka Kaldrix do Codexa i Claude Code (opcjonalna)
+### Opcjonalna wtyczka Kaldrix do Codexa
 
 MCP łączy program z Kaldrix. Wtyczka podpowiada AI, jak pracować z projektami i kosztorysami.
 Nadal samodzielnie zatwierdzasz dostęp w przeglądarce. Podczas łączenia z kaldrix.pl kreator
@@ -275,11 +255,10 @@ może zaproponować instalację z [GitHuba](https://github.com/soft-yoo/kaldrix-
 
 **Jeśli kreator proponuje instalację z programu**, wtyczka jest już w paczce. Możesz ją dodać bez npm i pobierania z GitHuba. Pomaga w pracy bezpośrednio w terminalu. Przy zleceniach z aplikacji agent ma już wskazówki tej wtyczki i nie potrzebuje jej instalacji.
 
-**Aktualizacja z paczki.** Wpisz `kaldrix-agent-worker update check`, a potem `kaldrix-agent-worker update`. Uruchom pobrany instalator zgodnie ze wskazówkami. [Sprawdź wtyczkę i uruchom kreator naprawy](#access). Jeśli Twój program nie ma `mcp repair`, użyj jednego z poniższych poleceń i zastąp `dach` wartością po `--profile` z aplikacji.
+**Aktualizacja z paczki.** Wpisz `kaldrix-openai-worker update check`, a potem `kaldrix-openai-worker update`. Uruchom pobrany instalator zgodnie ze wskazówkami. [Sprawdź wtyczkę i uruchom kreator naprawy](#access). Jeśli Twój program nie ma `mcp repair`, użyj poniższego polecenia i zastąp `dach` wartością po `--profile` z aplikacji.
 
 ```text
-kaldrix-agent-worker setup codex --server https://api.kaldrix.pl/core-service --profile dach
-kaldrix-agent-worker setup claude --server https://api.kaldrix.pl/core-service --profile dach
+kaldrix-openai-worker setup codex --server https://api.kaldrix.pl/core-service --profile dach
 ```
 
 Jeśli w paczce jest nowsza wtyczka, porównaj wersje. Po potwierdzeniu uruchom ponownie program AI. Nie musisz odłączać komputera.
@@ -287,10 +266,8 @@ Jeśli w paczce jest nowsza wtyczka, porównaj wersje. Po potwierdzeniu uruchom 
 **Wtyczka z GitHuba.** `mcp check` korzysta z katalogu zapisanego na komputerze. Żeby sprawdzić, czy na GitHubie jest nowsza wersja, uruchom `mcp repair` i zgódź się na odświeżenie katalogu. Zobaczysz obie wersje przed potwierdzeniem aktualizacji.
 
 **Instalacja z GitHuba.** Jeśli kreator zainstalował wtyczkę, pomiń polecenia. Przy osobnym katalogu Codexa skorzystaj z kreatora.
-Przy ręcznej instalacji wybierz tylko swój program. Jeśli masz już katalog `kaldrix`, sprawdź jego
-źródło przez `codex plugin marketplace list --json` lub `claude plugin marketplace list --json`.
-Nie dodawaj go ponownie. W Claude Code możesz też zachować
-[oficjalny katalog dla Claude](https://github.com/soft-yoo/kaldrix-claude-plugin).
+Jeśli masz już katalog `kaldrix`, sprawdź źródło przez `codex plugin marketplace list --json`.
+Pomiń polecenie dodawania tego katalogu.
 Jeśli nie rozpoznajesz źródła, przerwij instalację.
 
 **Codex CLI**
@@ -301,23 +278,10 @@ codex plugin add kaldrixprod@kaldrix
 codex plugin list --json
 ```
 
-**Claude Code**
-
-```text
-claude plugin marketplace add soft-yoo/kaldrix-mcp-plugins
-claude plugin install kaldrixprod@kaldrix
-claude plugin list --json
-```
-
 Na liście odszukaj `kaldrixprod@kaldrix` i rozpocznij nową rozmowę.
 [Jak zaktualizować wtyczkę](https://github.com/soft-yoo/kaldrix-mcp-plugins#jak-zaktualizować-połączenie).
 Aktualizacja workera i wtyczki z GitHuba to oddzielne czynności.
 
-### Cursor CLI i MCP
-
-Jeśli polecenie `cursor-agent --version` wskazuje obsługiwaną wersję Grok Build, zaloguj się przez `cursor-agent login`.
-Użyj `kaldrix-agent-worker setup cursor --server https://api.kaldrix.pl/core-service` i wykonaj kroki z terminala.
-Ta opcja pomaga dodać MCP do programu. Profil agenta do rozmów w Kaldrix wymaga Codex CLI lub Claude Code.
 
 ## Wznawianie pracy i aktualizacje
 
@@ -325,23 +289,21 @@ W przykładach zastąp `dach` identyfikatorem profilu z aplikacji.
 
 | Chcę | Polecenie |
 | --- | --- |
-| Zobaczyć pomoc | `kaldrix-agent-worker help` |
-| Przywrócić dostęp MCP | [Napraw MCP w profilu](#access) |
-| Sprawdzić stan | `kaldrix-agent-worker status --profile dach` |
-| Otworzyć podgląd w terminalu | `kaldrix-agent-worker dashboard --profile dach` |
-| Sprawdzić zapis sesji Codexa | `kaldrix-agent-worker history status --profile dach` |
-| Sprawdzić konfigurację | `kaldrix-agent-worker doctor --profile dach` |
-| Wznowić pracę | `kaldrix-agent-worker run --profile dach` |
-| Sprawdzić autostart | `kaldrix-agent-worker autostart status --profile dach` |
-| Zmienić program | `kaldrix-agent-worker provider claude --profile dach` lub `kaldrix-agent-worker provider codex --profile dach` |
-| Sprawdzić zainstalowaną wersję | `kaldrix-agent-worker --version` |
-| Sprawdzić aktualizacje | `kaldrix-agent-worker update check` |
-| Pobrać sprawdzony instalator | `kaldrix-agent-worker update` |
-| Odłączyć komputer | `kaldrix-agent-worker disconnect --profile dach` |
+| Zobaczyć pomoc | `kaldrix-openai-worker help` |
+| Przywrócić dostęp MCP | [Stan i naprawa w profilu](#access) |
+| Sprawdzić stan | `kaldrix-openai-worker status --profile dach` |
+| Otworzyć podgląd w terminalu | `kaldrix-openai-worker dashboard --profile dach` |
+| Sprawdzić zapis sesji Codexa | `kaldrix-openai-worker history status --profile dach` |
+| Sprawdzić konfigurację | `kaldrix-openai-worker doctor --profile dach` |
+| Wznowić pracę | `kaldrix-openai-worker run --profile dach` |
+| Sprawdzić autostart | `kaldrix-openai-worker autostart status --profile dach` |
+| Sprawdzić zainstalowaną wersję | `kaldrix-openai-worker --version` |
+| Sprawdzić aktualizacje | `kaldrix-openai-worker update check` |
+| Pobrać sprawdzony instalator | `kaldrix-openai-worker update` |
+| Odłączyć komputer | `kaldrix-openai-worker disconnect --profile dach` |
 
 Jeśli w kokpicie widzisz pasek sterowania, klawiszem **Tab** zmienisz widok między **Stan**, **Dostęp** i **Pomoc**.
 **D** sprawdza logowanie, MCP i stan opcjonalnej wtyczki. **R** odświeża dane, a **Q** zamyka sam podgląd.
-Przed zmianą programu AI poczekaj na zakończenie zadań i połącz drugi program z MCP tej samej firmy.
 
 Jeden profil możesz połączyć z jednym komputerem. Zamknięcie terminala zatrzymuje agenta uruchomionego w tym oknie.
 Aby cofnąć dostęp, wybierz **Komputer → Dostęp → Odłącz komputer** w Kaldrix, nawet jeśli komputer jest wyłączony.
@@ -359,4 +321,4 @@ z opcją `--no-setup` (`-NoSetup` na Windowsie) nie uruchamiają agenta ani nie 
 3. Wznów każdego agenta osobno. Z tego samego profilu skopiuj do terminala polecenie z `run` i zostaw okno otwarte. Do pracy w tle użyj zamiast tego polecenia z `autostart on`.
 4. W profilu sprawdź **Połączenie → Wersja i aktualizacje**. Gdy agent zgłosi dostępność nowszej wersji, zobaczysz **Dostępna aktualizacja** w profilu i na liście **Agenci**.
 
-**Automatyczne aktualizacje są opcjonalne.** Domyślnie agent tylko informuje o nowej wersji. Jeśli w zainstalowanym wydaniu polecenie `kaldrix-agent-worker --help` pokazuje `--auto-update`, możesz dopisać tę opcję na końcu polecenia z `run` lub `autostart on`. Na Linuksie i macOS po instalacji agent sam wznowi pracę, gdy kolejka będzie pusta. Na Windowsie po instalacji uruchom agenta ponownie.
+**Automatyczne aktualizacje są opcjonalne.** Domyślnie agent tylko informuje o nowej wersji. Jeśli w zainstalowanym wydaniu polecenie `kaldrix-openai-worker --help` pokazuje `--auto-update`, możesz dopisać tę opcję na końcu polecenia z `run` lub `autostart on`. Na Linuksie i macOS po instalacji agent sam wznowi pracę, gdy kolejka będzie pusta. Na Windowsie po instalacji uruchom agenta ponownie.
